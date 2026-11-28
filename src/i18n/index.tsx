@@ -23,9 +23,9 @@ const HOME_SEO = {
   ar: {
     title: 'عيادة الدكتور محمد السيد العطار | أخصائي الباطنة العامة والعناية المركزة والحالات الحرجة',
     description:
-      'عيادة الدكتور محمد السيد العطار، أخصائي الباطنة العامة والعناية المركزة والحالات الحرجة، زمالة الباطنة والعناية المركزة وخبرة 8 سنوات. كوبري واحد الصالحية، بحر البقر، مركز الحسينية، الشرقية. احجز موعدك أونلاين.',
+      'عيادة الدكتور محمد السيد العطار، أخصائي الباطنة العامة والعناية المركزة والحالات الحرجة، زمالة الباطنة والعناية المركزة وخبرة 8 سنوات. كوبري واحد بحر البقر، بحر البقر، مركز الحسينية، الشرقية. احجز موعدك أونلاين.',
     keywords:
-      'الدكتور محمد السيد العطار, دكتور باطنة, عناية مركزة, حالات حرجة, عيادة باطنة الحسينية, كوبري واحد الصالحية, بحر البقر, طبيب باطنة الشرقية, علاج السكري والضغط',
+      'الدكتور محمد السيد العطار, دكتور باطنة, عناية مركزة, حالات حرجة, عيادة باطنة الحسينية, كوبري واحد بحر البقر, طبيب باطنة الشرقية, علاج السكري والضغط',
     locale: 'ar_EG',
     ogSiteName: 'الدكتور محمد السيد العطار',
   },
@@ -33,7 +33,7 @@ const HOME_SEO = {
     title:
       'Dr. Mohamed El Sayed El Attar | Internal Medicine, Intensive Care & Critical Care Specialist – Al-Husseiniya, Sharqia',
     description:
-      'Dr. Mohamed El Sayed El Attar (Dr. Mohammed Elsayed Elattar), specialist in general internal medicine, intensive care and critical cases. Fellowship in internal medicine and intensive care, 8 years of experience, Al-Azhar University graduate. Clinic: Kobri Wahid El-Salhia, in front of the car park, Bahr El-Baqar, Al-Husseiniya, Sharqia, Egypt. Open Saturday to Thursday 1:00 PM – 9:00 PM, Friday 4:00 PM – 10:00 PM. Book your appointment online.',
+      'Dr. Mohamed El Sayed El Attar (Dr. Mohammed Elsayed Elattar), specialist in general internal medicine, intensive care and critical cases. Fellowship in internal medicine and intensive care, 8 years of experience, Al-Azhar University graduate. Clinic: Kobri Wahid Bahr El-Baqar, in front of the car park, Al-Husseiniya, Sharqia, Egypt. Open Saturday to Thursday 1:00 PM – 9:00 PM, Friday 4:00 PM – 10:00 PM. Book your appointment online.',
     keywords:
       'Dr Mohamed El Sayed El Attar, Dr Mohammed Elsayed Elattar, internal medicine doctor Al Husseiniya, intensive care specialist Sharqia, internal medicine clinic Egypt, diabetes and blood pressure clinic, critical care doctor Ismailia, elattar clinic',
     locale: 'en_US',
