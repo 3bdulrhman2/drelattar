@@ -216,7 +216,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
               <div className="text-right">
                 <h4 className="text-xs font-bold text-brand-dark">{t('مقر العيادة')}</h4>
                 <p className="text-[11px] text-brand-muted mt-0.5 leading-relaxed">
-                  {clinic.landmark} – {clinic.city}
+                  {clinic.address}
                 </p>
               </div>
             </div>

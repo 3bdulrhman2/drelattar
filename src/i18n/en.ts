@@ -171,8 +171,8 @@ export const EN_TEXT: Record<string, string> = {
   // Location
   'المقر والموقع الجغرافي': 'Address and location',
   'موقع عيادة الدكتور محمد السيد العطار': 'Dr. Mohamed El Sayed El Attar Clinic location',
-  'سهولة الوصول وموقع متميز أمام موقف السيارات عند كوبري واحد بحر البقر، مركز الحسينية':
-    'Easy to reach, right in front of the car park at Kobri Wahid Bahr El-Baqar, Al-Husseiniya Center.',
+  'سهولة الوصول وموقع متميز أمام موقف السيارات عند كوبري واحد بحر البقر':
+    'Easy to reach, right in front of the car park at Kobri Wahid Bahr El-Baqar.',
   'العنوان التفصيلي:': 'Full address:',
   'علامة مميزة:': 'Landmark:',
   '(فرع واحد مجهز).': '(one fully equipped branch).',
@@ -205,8 +205,8 @@ export const EN_TEXT: Record<string, string> = {
   'تابع الدكتور محمد السيد العطار للاطلاع على النصائح الطبية والتوعية الصحية بأمراض الباطنة والوقاية:':
     'Follow Dr. Mohamed El Sayed El Attar for medical advice and health awareness on internal medicine and prevention:',
   'الزيارة المباشرة للعيادة:': 'Walk-in visits:',
-  'لا يتطلب الكشف حجزا مسبقا إلزامياً؛ نرحب بزيارتكم مباشرة في كوبري واحد بحر البقر، أمام موقف السيارات، مركز الحسينية.':
-    'A consultation does not require a prior booking; you are welcome to visit us at Kobri Wahid Bahr El-Baqar, in front of the car park, Al-Husseiniya Center.',
+  'لا يتطلب الكشف حجزا مسبقا إلزامياً؛ نرحب بزيارتكم مباشرة في كوبري واحد بحر البقر، أمام موقف السيارات.':
+    'A consultation does not require a prior booking; you are welcome to visit us at Kobri Wahid Bahr El-Baqar, in front of the car park.',
 
   // Booking module
   'نظام الحجز المسبق الإلكتروني': 'Online booking',
@@ -353,7 +353,7 @@ const EN_CLINIC: Pick<
 > = {
   name: 'Dr. Mohamed El Sayed El Attar Clinic',
   address:
-    'Kobri Wahid Bahr El-Baqar – in front of the car park – Al-Husseiniya Center – Al-Sharqia Governorate – Egypt',
+    'Kobri Wahid Bahr El-Baqar - in front of the car park',
   landmark: 'In front of the car park, Kobri Wahid Bahr El-Baqar',
   city: 'Al-Husseiniya Center',
   governorate: 'Al-Sharqia Governorate',
@@ -466,7 +466,7 @@ const EN_FAQ: Record<string, { question: string; answer: string }> = {
   'faq-2': {
     question: 'Where is Dr. Mohamed El Sayed El Attar’s clinic?',
     answer:
-      'The clinic is at Kobri Wahid Bahr El-Baqar – in front of the car park – Al-Husseiniya Center – Al-Sharqia Governorate – Egypt. It is one fully equipped branch.',
+      'The clinic is at Kobri Wahid Bahr El-Baqar - in front of the car park. It is one fully equipped branch.',
   },
   'faq-3': {
     question: 'What are the clinic’s working hours?',
