@@ -105,10 +105,6 @@ export const BookingPage: React.FC<BookingPageProps> = ({
               <span className="font-semibold text-purple-700">{t('حجز موعد كشف')}</span>
             </div>
 
-            <div className="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span className="font-medium text-[11px]">{t('طلب حجز يخضع لتأكيد العيادة')}</span>
-            </div>
           </div>
 
           {/* IF BOOKING IS DISABLED BY ADMIN: Display Courteous Fallback Card */}
@@ -186,6 +182,15 @@ export const BookingPage: React.FC<BookingPageProps> = ({
               <PublicBookingModule />
             </div>
           )}
+
+          {/* Confirmation badge, moved here from the page top on the clinic owner's request (2026-11-28).
+              To move it back, cut this block and re-add it inside the breadcrumb row near the top. */}
+          <div className="flex justify-center">
+            <div className="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 w-fit">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+              <span className="font-medium text-[11px]">{t('طلب الحجز يخضع لتأكيد العيادة', 'Booking request subject to clinic confirmation')}</span>
+            </div>
+          </div>
 
           {/* Clinic Information Summary Strip */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
