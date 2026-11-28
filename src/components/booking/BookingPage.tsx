@@ -37,7 +37,6 @@ export const BookingPage: React.FC<BookingPageProps> = ({
   const { doctor, clinic, bookingSettings } = data;
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
     document.title = `${t('حجز موعد')} | ${doctor.nameAr}`;
     return () => {
       document.title = `${doctor.nameAr} - ${doctor.title}`;
