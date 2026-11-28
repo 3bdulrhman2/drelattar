@@ -61,7 +61,12 @@ export const PublicBookingModule: React.FC = () => {
     startTimeFriday: bookingSettings.startTimeFriday || '16:00',
     endTimeFriday: bookingSettings.endTimeFriday || '22:00',
     slotDurationMinutes: bookingSettings.slotDurationMinutes || 60,
+    minAdvanceHours: Number(bookingSettings.minAdvanceHours) > 0 ? Number(bookingSettings.minAdvanceHours) : 3,
   }), [bookingSettings]);
+
+  const minHours = workingHoursConfig.minAdvanceHours;
+  const minHoursAr = minHours === 1 ? 'ساعة واحدة' : minHours === 2 ? 'ساعتين' : minHours <= 10 ? `${minHours} ساعات` : `${minHours} ساعة`;
+  const minHoursEn = minHours === 1 ? '1 hour' : `${minHours} hours`;
 
   const slotIntervalLabel = useMemo(() => {
     const mins = Number(bookingSettings.slotDurationMinutes) || 60;
@@ -186,7 +191,7 @@ export const PublicBookingModule: React.FC = () => {
           </h2>
 
           <p className="text-xs sm:text-sm md:text-base text-brand-muted leading-relaxed">
-            {t('اختر الموعد الأنسب لك من المواعيد المتاحة؛ المواعيد بتوقيت القاهرة الرسمي، وبمعدل حجز واحد كل ساعة لضمان راحتكم وعدم التكدس (يلزم الحجز قبل الموعد بـ 3 ساعات على الأقل).')}
+            {t('اختر الموعد الأنسب لك من المواعيد المتاحة؛ المواعيد بتوقيت القاهرة الرسمي، وبمعدل حجز واحد كل ساعة لضمان راحتكم وعدم التكدس (يلزم الحجز قبل الموعد بـ 3 ساعات على الأقل).').replace('3 ساعات', minHoursAr).replace('3 hours', minHoursEn)}
           </p>
 
           <div className="flex items-center justify-center gap-2 text-xs font-semibold text-purple-800 bg-purple-50 py-1.5 px-4 rounded-xl border border-purple-100 w-fit mx-auto">
@@ -341,7 +346,7 @@ export const PublicBookingModule: React.FC = () => {
                 </span>
               </div>
               <p className="text-[11px] text-slate-500">
-                • {t('فاصل المواعيد:')} {slotIntervalLabel} {t('لمنع التكدس • يشترط الحجز قبل الموعد بـ 3 ساعات على الأقل • الإتاحة النهائية تُراجع عند حفظ الطلب')}
+                • {t('فاصل المواعيد:')} {slotIntervalLabel} {t('لمنع التكدس • يشترط الحجز قبل الموعد بـ 3 ساعات على الأقل • الإتاحة النهائية تُراجع عند حفظ الطلب').replace('3 ساعات', minHoursAr).replace('3 hours', minHoursEn)}
               </p>
 
               {selectedDateClosure.isClosed ? (

@@ -155,6 +155,7 @@ export interface WorkingHoursConfig {
   startTimeFriday?: string;  // "16:00"
   endTimeFriday?: string;    // "22:00"
   slotDurationMinutes?: number; // 15, 30, 45, 60
+  minAdvanceHours?: number; // hours before the slot that booking closes (default 3)
 }
 
 /**
@@ -273,6 +274,9 @@ export const generateDaySlots = (
   const isToday = dateStr === cairoTodayStr;
   const currentCairoTotalMinutes = cairoHour * 60 + cairoMinute;
 
+  const advHours = Number(hoursConfig?.minAdvanceHours);
+  const minAdvanceMinutes = (Number.isFinite(advHours) && advHours > 0 ? advHours : 3) * 60;
+
   const slots: { time: string; labelAr: string; labelEn: string; isAvailable: boolean }[] = [];
 
   for (let totalMin = startTotalMinutes; totalMin < endTotalMinutes; totalMin += step) {
@@ -282,7 +286,7 @@ export const generateDaySlots = (
 
     // Requirement: Must book at least 3 hours (180 minutes) before the appointment
     const minutesUntilSlot = totalMin - currentCairoTotalMinutes;
-    const isTooSoon = isToday && minutesUntilSlot < 180;
+    const isTooSoon = isToday && minutesUntilSlot < minAdvanceMinutes;
 
     // Check if already booked
     const isBooked = bookedTimesForDate.includes(timeStr);
