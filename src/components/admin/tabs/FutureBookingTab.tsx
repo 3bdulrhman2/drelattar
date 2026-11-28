@@ -21,6 +21,13 @@ import { useContent } from '../../../context/ContentContext';
 import { FutureBookingSettings } from '../../../types';
 import { getCairoDateTime, formatTimeArabic } from '../../../lib/cairoTime';
 
+const shortTime = (t: string): string => {
+  const [hs, ms] = t.split(':');
+  const h = parseInt(hs, 10);
+  const m = parseInt(ms || '0', 10);
+  return `${h % 12 || 12}:${m.toString().padStart(2, '0')} ${h >= 12 ? 'م' : 'ص'}`;
+};
+
 export const FutureBookingTab: React.FC = () => {
   const { isBackendSynced, isSaving } = useContent();
   const {
@@ -65,8 +72,8 @@ export const FutureBookingTab: React.FC = () => {
   const handleSaveSettings = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     updateBookingSettings(settings, {
-      hoursRegular: `السبت إلى الخميس: من ${formatTimeArabic(settings.startTime || '13:00')} حتى ${formatTimeArabic(settings.endTime || '21:00')}`,
-      hoursFriday: `الجمعة: من ${formatTimeArabic(settings.startTimeFriday || '16:00')} حتى ${formatTimeArabic(settings.endTimeFriday || '22:00')}`,
+      hoursRegular: `السبت إلى الخميس: ${shortTime(settings.startTime || '13:00')} حتى ${shortTime(settings.endTime || '21:00')}`,
+      hoursFriday: `الجمعة: ${shortTime(settings.startTimeFriday || '16:00')} حتى ${shortTime(settings.endTimeFriday || '22:00')}`,
     });
     setSavedNotice(true);
     setTimeout(() => setSavedNotice(false), 2500);
@@ -78,8 +85,8 @@ export const FutureBookingTab: React.FC = () => {
     updateBookingSettings(
       { [field]: val },
       field === 'startTime' || field === 'endTime'
-        ? { hoursRegular: `السبت إلى الخميس: من ${formatTimeArabic(updated.startTime || '13:00')} حتى ${formatTimeArabic(updated.endTime || '21:00')}` }
-        : { hoursFriday: `الجمعة: من ${formatTimeArabic(updated.startTimeFriday || '16:00')} حتى ${formatTimeArabic(updated.endTimeFriday || '22:00')}` }
+        ? { hoursRegular: `السبت إلى الخميس: ${shortTime(updated.startTime || '13:00')} حتى ${shortTime(updated.endTime || '21:00')}` }
+        : { hoursFriday: `الجمعة: ${shortTime(updated.startTimeFriday || '16:00')} حتى ${shortTime(updated.endTimeFriday || '22:00')}` }
     );
   };
 
