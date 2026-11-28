@@ -34,7 +34,7 @@ export const PublicBookingModule: React.FC = () => {
   const { t, isEn } = useLang();
   const { bookingSettings, clinic, doctor } = data;
 
-  const { cairoTodayStr, formattedDateArabic, formattedDateEnglish } = getCairoDateTime();
+  const { cairoTodayStr } = getCairoDateTime();
   const advanceDaysCount = Number(bookingSettings.maxAdvanceDays) > 0 ? Number(bookingSettings.maxAdvanceDays) : 14;
   const upcomingDays = useMemo(() => getUpcomingCairoDays(advanceDaysCount), [cairoTodayStr, advanceDaysCount]);
 
@@ -64,9 +64,19 @@ export const PublicBookingModule: React.FC = () => {
     minAdvanceHours: Number(bookingSettings.minAdvanceHours) > 0 ? Number(bookingSettings.minAdvanceHours) : 3,
   }), [bookingSettings]);
 
-  const minHours = workingHoursConfig.minAdvanceHours;
-  const minHoursAr = minHours === 1 ? 'ساعة واحدة' : minHours === 2 ? 'ساعتين' : minHours <= 10 ? `${minHours} ساعات` : `${minHours} ساعة`;
-  const minHoursEn = minHours === 1 ? '1 hour' : `${minHours} hours`;
+  const advanceDaysLabelAr = advanceDaysCount === 1
+    ? 'متاح لـ يوم واحد قادم'
+    : advanceDaysCount === 2
+      ? 'متاح لـ يومين قادمين'
+      : advanceDaysCount <= 10
+        ? `متاح لـ ${advanceDaysCount} أيام قادمة`
+        : `متاح لـ ${advanceDaysCount} يوماً قادماً`;
+
+  const availableSlotsLabelAr = (n: number) =>
+    n === 1 ? 'موعد واحد متاح'
+      : n === 2 ? 'موعدان متاحان'
+        : n <= 10 ? `${n} مواعيد متاحة`
+          : `${n} موعداً متاحاً`;
 
   const slotIntervalLabel = useMemo(() => {
     const mins = Number(bookingSettings.slotDurationMinutes) || 60;
@@ -191,13 +201,8 @@ export const PublicBookingModule: React.FC = () => {
           </h2>
 
           <p className="text-xs sm:text-sm md:text-base text-brand-muted leading-relaxed">
-            {t('اختر الموعد الأنسب لك من المواعيد المتاحة؛ المواعيد بتوقيت القاهرة الرسمي، وبمعدل حجز واحد كل ساعة لضمان راحتكم وعدم التكدس (يلزم الحجز قبل الموعد بـ 3 ساعات على الأقل).').replace('3 ساعات', minHoursAr).replace('3 hours', minHoursEn)}
+            {t('اختر الموعد المناسب لك من المواعيد المتاحة', 'Choose the appointment that suits you from the available slots')}
           </p>
-
-          <div className="flex items-center justify-center gap-2 text-xs font-semibold text-purple-800 bg-purple-50 py-1.5 px-4 rounded-xl border border-purple-100 w-fit mx-auto">
-            <Clock className="w-3.5 h-3.5 text-purple-600" />
-            <span>{t('التوقيت الحالي:')} {t('بتوقيت القاهرة (Africa/Cairo)')} • {isEn ? formattedDateEnglish : formattedDateArabic}</span>
-          </div>
         </div>
 
         {/* BOOKING SUCCESS SCREEN */}
@@ -295,7 +300,7 @@ export const PublicBookingModule: React.FC = () => {
                   <span className="w-6 h-6 rounded-full bg-purple-700 text-white text-xs flex items-center justify-center font-bold">1</span>
                   <span>{t('اختر يوم الكشف:')}</span>
                 </h3>
-                <span className="text-xs text-brand-muted">{t('متاح لـ')} {advanceDaysCount} {t('يوماً قادمة')}</span>
+                <span className="text-xs text-brand-muted">{isEn ? <>{t('متاح لـ')} {advanceDaysCount} {t('يوماً قادمة')}</> : advanceDaysLabelAr}</span>
               </div>
 
               {/* Day selection pills carousel */}
@@ -342,13 +347,9 @@ export const PublicBookingModule: React.FC = () => {
                   <span>{t('اختر التوقيت المتاح')} ({slotIntervalLabel}):</span>
                 </h3>
                 <span className="text-xs font-bold text-purple-700">
-                  {selectedDateClosure.isClosed ? t('مغلق') : !availabilityReady ? t('جاري تحميل المواعيد...') : `${availableSlots.length} ${t('مواعيد شاغرة متاحة')}`}
+                  {selectedDateClosure.isClosed ? t('مغلق') : !availabilityReady ? t('جاري تحميل المواعيد...') : isEn ? `${availableSlots.length} ${t('مواعيد شاغرة متاحة')}` : availableSlotsLabelAr(availableSlots.length)}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500">
-                • {t('فاصل المواعيد:')} {slotIntervalLabel} {t('لمنع التكدس • يشترط الحجز قبل الموعد بـ 3 ساعات على الأقل • الإتاحة النهائية تُراجع عند حفظ الطلب').replace('3 ساعات', minHoursAr).replace('3 hours', minHoursEn)}
-              </p>
-
               {selectedDateClosure.isClosed ? (
                 <div className="p-5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-bold text-center flex flex-col items-center gap-2">
                   <CalendarOff className="w-6 h-6 text-rose-600 animate-pulse" />
