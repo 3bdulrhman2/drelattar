@@ -7,7 +7,7 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onNavigateBooking }) => {
-  const { data } = useSiteContent();
+  const { data, isBackendSynced } = useSiteContent();
   const { t, isEn } = useLang();
   const { doctor, clinic, bookingSettings } = data;
 
@@ -67,7 +67,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateBooking }) => {
               </a>
 
               {/* احجز موعدك (Navigates to dedicated /booking page - controlled by bookingSettings.isEnabled) */}
-              {bookingSettings.isEnabled && (
+              {(bookingSettings.isEnabled || !isBackendSynced) && (
                 <a
                   href="/booking"
                   onClick={(e) => {

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   Phone,
@@ -25,7 +25,13 @@ export const BookingPage: React.FC<BookingPageProps> = ({
   onBackToSite,
   onNavigateAdmin,
 }) => {
-  const { data } = useSiteContent();
+  const { data, isBackendSynced } = useSiteContent();
+  const [loadTimedOut, setLoadTimedOut] = useState(false);
+  useEffect(() => {
+    if (isBackendSynced) { setLoadTimedOut(false); return; }
+    const id = setTimeout(() => setLoadTimedOut(true), 8000);
+    return () => clearTimeout(id);
+  }, [isBackendSynced]);
   const { t, dir, isEn } = useLang();
   const { doctor, clinic, bookingSettings } = data;
 
@@ -106,7 +112,22 @@ export const BookingPage: React.FC<BookingPageProps> = ({
           </div>
 
           {/* IF BOOKING IS DISABLED BY ADMIN: Display Courteous Fallback Card */}
-          {!bookingSettings.isEnabled ? (
+          {!isBackendSynced ? (
+            loadTimedOut ? (
+              <div className="bg-white rounded-3xl p-8 border border-brand-border shadow-elevated text-center max-w-2xl mx-auto space-y-4">
+                <p className="text-sm text-brand-muted">{t('تعذر تحميل مواعيد الحجز الآن. أعد المحاولة أو اتصل بالعيادة.')}</p>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <button onClick={() => window.location.reload()} className="px-6 py-3 rounded-xl bg-brand-royal text-white font-bold text-sm">{t('إعادة المحاولة')}</button>
+                  <a href={`tel:${clinic.phoneClinic}`} className="px-6 py-3 rounded-xl bg-slate-100 text-slate-800 font-bold text-sm"><span dir="ltr">{clinic.phoneClinic}</span></a>
+                </div>
+              </div>
+            ) : (
+              <div className="bg-white rounded-3xl p-8 sm:p-12 border border-brand-border shadow-elevated text-center max-w-2xl mx-auto space-y-3" role="status" aria-live="polite">
+                <h2 className="text-xl sm:text-2xl font-black text-brand-dark">{t('حجز موعد كشف')}</h2>
+                <p className="text-sm text-brand-muted animate-pulse">{t('جاري تحميل المواعيد...')}</p>
+              </div>
+            )
+          ) : !bookingSettings.isEnabled ? (
             <div className="bg-white rounded-3xl p-8 sm:p-12 border border-brand-border shadow-elevated text-center max-w-2xl mx-auto space-y-6 animate-fadeIn">
               <div className="w-16 h-16 rounded-full bg-purple-50 text-purple-700 border border-purple-200 flex items-center justify-center mx-auto">
                 <Calendar className="w-8 h-8" />
