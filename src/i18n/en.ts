@@ -44,9 +44,7 @@ export const EN_TEXT: Record<string, string> = {
   '(الطبيب)': '(Doctor)',
   'عيادة متخصصة في أمراض الباطنة العامة والعناية المركزة والحالات الحرجة. نقدم رعاية طبية شاملة ومتابعة دقيقة لمرضى السكري، ضغط الدم، القلب، الصدر، وجلسات التنفس والأكسجين.':
     'A clinic specialising in general internal medicine, intensive care and critical cases. We provide thorough medical care and close follow-up for diabetes, blood pressure, heart and chest conditions, plus nebuliser and oxygen therapy sessions.',
-  'السبت – الخميس: 1:00 م حتى 9:00 م': 'Saturday – Thursday: 1:00 PM to 9:00 PM',
-  'السبت – الخميس: 1:00 م حتى 9:00 م | الجمعة: 4:00 م حتى 10:00 م':
-    'Saturday – Thursday: 1:00 PM to 9:00 PM | Friday: 4:00 PM to 10:00 PM',
+  'السبت إلى الخميس: 1:00 م حتى 9:00 م': 'Saturday to Thursday: 1:00 PM to 9:00 PM',
   'السبت إلى الخميس: 1:00 م حتى 9:00 م | الجمعة: 4:00 م حتى 10:00 م':
     'Saturday to Thursday: 1:00 PM – 9:00 PM | Friday: 4:00 PM – 10:00 PM',
   'السبت إلى الخميس:': 'Saturday to Thursday:',
