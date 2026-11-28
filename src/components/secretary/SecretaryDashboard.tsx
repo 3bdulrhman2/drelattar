@@ -537,6 +537,9 @@ export const SecretaryDashboard: React.FC<SecretaryDashboardProps> = ({
                         <span className="font-bold text-white text-sm sm:text-base">
                           {b.patientName}
                         </span>
+                        {b.bookingType === 'followup' && (
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40">إعادة</span>
+                        )}
                         
                         <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-slate-800 text-brand-cyan border border-slate-700">
                           {b.id}

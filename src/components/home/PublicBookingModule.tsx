@@ -32,6 +32,17 @@ import {
 
 const NO_BOOKED: string[] = [];
 
+const CONSULT_PRICE = 250;
+const FOLLOWUP_PRICE = 100;
+const OTHER_SERVICES: { ar: string; price: number }[] = [
+  { ar: 'رسم قلب مع الكشف', price: 50 },
+  { ar: 'رسم قلب منفرد', price: 100 },
+  { ar: 'جلسة تنفس', price: 25 },
+  { ar: 'محلول حديد', price: 100 },
+  { ar: 'محلول عادي', price: 25 },
+  { ar: 'تقييم للعملية مع رسم قلب', price: 300 },
+];
+
 export const PublicBookingModule: React.FC = () => {
   const { data, addBookingAppointment } = useBookingContent();
   const { t, isEn } = useLang();
@@ -48,6 +59,7 @@ export const PublicBookingModule: React.FC = () => {
   const [patientPhone, setPatientPhone] = useState('');
   const [service, setService] = useState('كشف باطنة عامة ورعاية حرجة');
   const [notes, setNotes] = useState('');
+  const [bookingType, setBookingType] = useState<'consultation' | 'followup'>('consultation');
   const [submittedBooking, setSubmittedBooking] = useState<{
     id: string;
     patientName: string;
@@ -55,6 +67,7 @@ export const PublicBookingModule: React.FC = () => {
     date: string;
     time: string;
     service: string;
+    bookingType: 'consultation' | 'followup';
   } | null>(null);
 
   // Dynamic hours from admin panel
@@ -182,14 +195,14 @@ export const PublicBookingModule: React.FC = () => {
 
     // Availability is advisory. The server is authoritative, and a retry must
     // be allowed to recover an already-saved receipt after a lost response.
-    const input={patientName:patientName.trim(),patientPhone:patientPhone.trim(),appointmentDate:selectedDate,appointmentTime:selectedTime};
+    const input={patientName:patientName.trim(),patientPhone:patientPhone.trim(),appointmentDate:selectedDate,appointmentTime:selectedTime,bookingType};
     const fingerprint=JSON.stringify(input);
     if(request.current?.fingerprint!==fingerprint)request.current={fingerprint,id:crypto.randomUUID()};
     setIsSubmitting(true);
     try {
       const receipt=await addBookingAppointment(input,request.current.id);
       setSubmittedBooking({id:receipt.id,patientName:input.patientName,patientPhone:input.patientPhone,
-        date:selectedDate,time:selectedTime,service:'زيارة العيادة'});
+        date:selectedDate,time:selectedTime,service:'زيارة العيادة',bookingType});
       request.current=null;
     } catch(error) {
       setSubmitError(error instanceof Error?error.message:t('لم يتم حفظ الطلب.'));
@@ -202,6 +215,7 @@ export const PublicBookingModule: React.FC = () => {
     setPatientName('');
     setPatientPhone('');
     setNotes('');
+    setBookingType('consultation');
   };
 
   const servicesList = [
@@ -291,6 +305,19 @@ export const PublicBookingModule: React.FC = () => {
                 <span className="font-black text-emerald-700 text-sm">{slotLabelFull(submittedBooking.time)}</span>
               </div>
               <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                <span className="text-slate-500">{t('نوع الحجز:')}</span>
+                <span className="font-bold text-slate-800">
+                  {submittedBooking.bookingType === 'followup' ? t('إعادة (متابعة)') : t('كشف')}
+                  {' - '}
+                  {submittedBooking.bookingType === 'followup' ? FOLLOWUP_PRICE : CONSULT_PRICE} {t('جنيهاً')}
+                </span>
+              </div>
+              {submittedBooking.bookingType === 'followup' && (
+                <p className="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                  {t('الرجاء إرسال الروشتة على الواتساب')}
+                </p>
+              )}
+              <div className="flex items-center justify-between border-b border-slate-200 pb-2">
                 <span className="text-slate-500">{t('نوع الخدمة:')}</span>
                 <span className="font-bold text-slate-800">{t(submittedBooking.service)}</span>
               </div>
@@ -305,8 +332,8 @@ export const PublicBookingModule: React.FC = () => {
               <a
                 href={import.meta.env.MODE === 'isolated' ? undefined : `https://wa.me/201060918977?text=${encodeURIComponent(
                   isEn
-                    ? `Hello, I would like to confirm an appointment at the clinic.\n\nPatient name: ${submittedBooking.patientName}\nContact number: ${submittedBooking.patientPhone}\nBooking number: ${submittedBooking.id}\nBooking date: ${dateLabel(submittedBooking.date)}\nVisit time: ${slotLabelFull(submittedBooking.time)}\n\nThank you.`
-                    : `السلام عليكم، أرغب في تأكيد حجز موعد بالعيادة.\n\nاسم المريض: ${submittedBooking.patientName}\nرقم التواصل: ${submittedBooking.patientPhone}\nرقم الحجز: ${submittedBooking.id}\nتاريخ الحجز: ${dateLabel(submittedBooking.date)}\nموعد الزيارة: ${slotLabelFull(submittedBooking.time)}\n\nشكرًا لحضرتكم.`
+                    ? `Hello, I would like to confirm an appointment at the clinic.\n\nPatient name: ${submittedBooking.patientName}\nContact number: ${submittedBooking.patientPhone}\nBooking number: ${submittedBooking.id}\nBooking date: ${dateLabel(submittedBooking.date)}\nVisit time: ${slotLabelFull(submittedBooking.time)}\nBooking type: ${submittedBooking.bookingType === 'followup' ? `Follow-up, ${FOLLOWUP_PRICE} EGP` : `Consultation, ${CONSULT_PRICE} EGP`}${submittedBooking.bookingType === 'followup' ? '\nI am attaching the prescription in this chat.' : ''}\n\nThank you.`
+                    : `السلام عليكم، أرغب في تأكيد حجز موعد بالعيادة.\n\nاسم المريض: ${submittedBooking.patientName}\nرقم التواصل: ${submittedBooking.patientPhone}\nرقم الحجز: ${submittedBooking.id}\nتاريخ الحجز: ${dateLabel(submittedBooking.date)}\nموعد الزيارة: ${slotLabelFull(submittedBooking.time)}\nنوع الحجز: ${submittedBooking.bookingType === 'followup' ? `إعادة (متابعة)، ${FOLLOWUP_PRICE} جنيهاً` : `كشف، ${CONSULT_PRICE} جنيهاً`}${submittedBooking.bookingType === 'followup' ? '\nسأرفق الروشتة في هذه المحادثة.' : ''}\n\nشكرًا لحضرتكم.`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -494,6 +521,48 @@ export const PublicBookingModule: React.FC = () => {
                 </div>
 
 
+              </div>
+            </div>
+
+            {/* STEP 4: BOOKING TYPE */}
+            <div className="space-y-4 pt-2 border-t border-slate-100">
+              <h3 className="text-sm sm:text-base font-bold text-brand-dark flex items-center gap-2">
+                <span className="w-6 h-6 rounded-full bg-purple-700 text-white text-xs flex items-center justify-center font-bold">4</span>
+                <span>{t('نوع الحجز:')}</span>
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {([
+                  { id: 'consultation', label: 'كشف', price: CONSULT_PRICE },
+                  { id: 'followup', label: 'إعادة (متابعة)', price: FOLLOWUP_PRICE },
+                ] as const).map((o) => (
+                  <button
+                    type="button"
+                    key={o.id}
+                    onClick={() => setBookingType(o.id)}
+                    aria-pressed={bookingType === o.id}
+                    className={`text-right rounded-xl border px-4 py-3 transition-colors ${bookingType === o.id ? 'border-purple-700 bg-purple-50 ring-1 ring-purple-700' : 'border-slate-200 bg-slate-50 hover:border-purple-300'}`}
+                  >
+                    <span className="block text-sm font-bold text-brand-dark">{t(o.label)}</span>
+                    <span className="block text-xs text-brand-muted mt-0.5">{t('السعر:')} {o.price} {t('جنيهاً')}</span>
+                  </button>
+                ))}
+              </div>
+              {bookingType === 'followup' && (
+                <div className="text-xs bg-amber-50 border border-amber-200 text-amber-800 rounded-xl px-4 py-3 space-y-1">
+                  <p>{t('الإعادة متاحة خلال شهر من الكشف، وبحد أقصى 4 زيارات إعادة في الشهر.')}</p>
+                  <p className="font-bold">{t('الرجاء إرسال الروشتة على الواتساب')}</p>
+                </div>
+              )}
+              <div>
+                <p className="text-xs font-bold text-slate-600 mb-2">{t('خدمات أخرى بالعيادة (الدفع في العيادة):')}</p>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  {OTHER_SERVICES.map((sv) => (
+                    <div key={sv.ar} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs">
+                      <span className="block font-bold text-slate-700">{t(sv.ar)}</span>
+                      <span className="block text-brand-muted">{sv.price} {t('جنيهاً')}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 

@@ -85,6 +85,7 @@ export interface BookingAppointment {
   appointmentTime: string;
   service?: string;
   notes?: string;
+  bookingType?: 'consultation' | 'followup';
   status: 'pending' | 'confirmed' | 'cancelled' | 'completed';
   createdAt: string;
 }

@@ -89,13 +89,13 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ child
     const version = staffVersion.current;
     if (!supabase || !user) return;
     const {data: rows, error} = await supabase.from('appointments')
-      .select('id,patient_name,patient_phone,appointment_date,appointment_time,status,created_at')
+      .select('id,patient_name,patient_phone,appointment_date,appointment_time,status,created_at,booking_type')
       .order('created_at', {ascending:false});
     if (version !== staffVersion.current) return;
     if (error) {setLastError('تعذر تحميل الحجوزات المحمية.'); return;}
     setData(prev=>({...prev,bookings:(rows||[]).map(a=>({id:a.id,patientName:a.patient_name,
       patientPhone:a.patient_phone,appointmentDate:a.appointment_date,appointmentTime:a.appointment_time,
-      status:a.status,createdAt:a.created_at}))}));
+      status:a.status,createdAt:a.created_at,bookingType:a.booking_type==='followup'?'followup':'consultation'}))}));
   };
   useEffect(() => {
     const version = ++staffVersion.current;
