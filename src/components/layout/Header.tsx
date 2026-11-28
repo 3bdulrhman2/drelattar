@@ -47,7 +47,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateAdmin }) => {
               <span>
                 {isEn
                   ? `${t('مواعيد العمل:', 'Working hours:')} Sat–Thu 1:00 PM – 9:00 PM | Fri 4:00 PM – 10:00 PM`
-                  : `${t('مواعيد العمل:')} ${clinic.hoursRegular} | ${t('الجمعة: 4:00 م - 10:00 م')}`}
+                  : `${t('مواعيد العمل:')} ${clinic.hoursRegular} | ${t('الجمعة: 4:00 م حتى 10:00 م')}`}
               </span>
             </div>
           </div>
