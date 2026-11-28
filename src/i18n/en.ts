@@ -237,6 +237,8 @@ export const EN_TEXT: Record<string, string> = {
   'إجازة / مغلق': 'Closed',
   'اختر التوقيت المتاح': 'Choose an available time',
   'مغلق': 'Closed',
+  'تعذر تحميل مواعيد الحجز الآن. أعد المحاولة أو اتصل بالعيادة.': 'Could not load booking times right now. Try again or call the clinic.',
+  'إعادة المحاولة': 'Try again',
   'جاري تحميل المواعيد...': 'Loading times…',
   'مواعيد شاغرة متاحة': 'free slots available',
   'فاصل المواعيد:': 'Slot interval:',
