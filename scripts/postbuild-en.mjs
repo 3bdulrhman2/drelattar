@@ -10,7 +10,7 @@ const ORIGIN = 'https://www.elattar.site';
 const EN_TITLE =
   'Dr. Mohamed El Sayed El Attar | Internal Medicine, Intensive Care & Critical Care Specialist – Al-Husseiniya, Sharqia';
 const EN_DESCRIPTION =
-  'Dr. Mohamed El Sayed El Attar (Dr. Mohammed Elsayed Elattar), specialist in general internal medicine, intensive care and critical cases. Fellowship in internal medicine and intensive care, 8 years of experience, Al-Azhar University graduate. Clinic: Kobri Wahid El-Salhia, in front of the car park, Bahr El-Baqar, Al-Husseiniya, Sharqia, Egypt. Open Saturday to Thursday 1:00 PM – 9:00 PM, Friday 4:00 PM – 10:00 PM. Book your appointment online.';
+  'Dr. Mohamed El Sayed El Attar (Dr. Mohammed Elsayed Elattar), specialist in general internal medicine, intensive care and critical cases. Fellowship in internal medicine and intensive care, 8 years of experience, Al-Azhar University graduate. Clinic: Kobri Wahid Bahr El-Baqar, in front of the car park, Al-Husseiniya, Sharqia, Egypt. Open Saturday to Thursday 1:00 PM – 9:00 PM, Friday 4:00 PM – 10:00 PM. Book your appointment online.';
 const EN_KEYWORDS =
   'Dr Mohamed El Sayed El Attar, Dr Mohammed Elsayed Elattar, internal medicine doctor Al Husseiniya, intensive care specialist Sharqia, internal medicine clinic Egypt, diabetes and blood pressure clinic, critical care doctor Ismailia, elattar clinic';
 
@@ -49,7 +49,7 @@ const EN_JSONLD = `    <script type="application/ld+json">
           "priceRange": "$$",
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": "Kobri Wahid El-Salhia – in front of the car park – Bahr El-Baqar",
+            "streetAddress": "Kobri Wahid Bahr El-Baqar – in front of the car park",
             "addressLocality": "Al-Husseiniya Center",
             "addressRegion": "Al-Sharqia Governorate",
             "addressCountry": "EG"
