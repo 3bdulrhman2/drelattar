@@ -4,6 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
+    <script>
+      // Starts the public reads before the app bundle loads, so the booking form can render sooner.
+      // Speed only: the database still validates every booking.
+      (function () {
+        try {
+          if (/^\/admin/.test(location.pathname)) return;
+          var u = '%VITE_SUPABASE_URL%', k = '%VITE_SUPABASE_ANON_KEY%';
+          if (u.indexOf('https://') !== 0 || k.length < 20) return;
+          var h = { apikey: k, Authorization: 'Bearer ' + k };
+          var e = (window.__early = {});
+          e.settings = fetch(u + '/rest/v1/clinic_settings?select=content&key=eq.main_settings', { headers: h })
+            .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+          e.date = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
+          e.booked = fetch(u + '/rest/v1/rpc/get_booked_slots', {
+            method: 'POST', headers: { apikey: k, Authorization: 'Bearer ' + k, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ p_date: e.date })
+          }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        } catch (x) {}
+      })();
+    </script>
+
     <!-- Primary Meta Tags -->
     <title>الدكتور محمد السيد العطار | أخصائي الباطنة العامة والعناية المركزة</title>
     <meta name="title" content="الدكتور محمد السيد العطار | أخصائي الباطنة العامة والعناية المركزة" />

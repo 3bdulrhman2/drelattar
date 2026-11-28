@@ -12,6 +12,7 @@ import {
   Home,
 } from 'lucide-react';
 import { useSiteContent, useLang } from '../../i18n';
+import { useBookingContent } from '../../lib/bookingCache';
 import { PublicBookingModule } from '../home/PublicBookingModule';
 import { Footer } from '../layout/Footer';
 import { QuickCallFloating } from '../home/QuickCallFloating';
@@ -25,7 +26,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
   onBackToSite,
   onNavigateAdmin,
 }) => {
-  const { data, isBackendSynced } = useSiteContent();
+  const { data, isBackendSynced } = useBookingContent();
   const [loadTimedOut, setLoadTimedOut] = useState(false);
   useEffect(() => {
     if (isBackendSynced) { setLoadTimedOut(false); return; }
@@ -120,7 +121,9 @@ export const BookingPage: React.FC<BookingPageProps> = ({
             ) : (
               <div className="bg-white rounded-3xl p-8 sm:p-12 border border-brand-border shadow-elevated text-center max-w-2xl mx-auto space-y-3" role="status" aria-live="polite">
                 <h2 className="text-xl sm:text-2xl font-black text-brand-dark">{t('حجز موعد كشف')}</h2>
-                <p className="text-sm text-brand-muted animate-pulse">{t('جاري تحميل المواعيد...')}</p>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 animate-pulse" aria-hidden="true">
+                  {Array.from({ length: 8 }).map((_, i) => <div key={i} className="h-10 rounded-xl bg-slate-100" />)}
+                </div>
               </div>
             )
           ) : !bookingSettings.isEnabled ? (
