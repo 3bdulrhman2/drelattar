@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useSiteContent, useLang } from '../../i18n';
 import { supabase } from '../../lib/supabase';
+import { useBookingContent, readBooked, writeBooked, takeEarlyBooked } from '../../lib/bookingCache';
 import {
   getCairoDateTime,
   generateDaySlots,
@@ -29,8 +30,10 @@ import {
   isDateClosed,
 } from '../../lib/cairoTime';
 
+const NO_BOOKED: string[] = [];
+
 export const PublicBookingModule: React.FC = () => {
-  const { data, addBookingAppointment } = useSiteContent();
+  const { data, addBookingAppointment } = useBookingContent();
   const { t, isEn } = useLang();
   const { bookingSettings, clinic, doctor } = data;
 
@@ -86,29 +89,60 @@ export const PublicBookingModule: React.FC = () => {
     return t('كل ساعة');
   }, [bookingSettings.slotDurationMinutes, t]);
 
-  const [bookedTimesForSelectedDate,setBookedTimes]=useState<string[]>([]);
-  const [availabilityReady,setAvailabilityReady]=useState(false);
+  const [bookedMap,setBookedMap]=useState<Record<string,string[]>>(readBooked);
+  const [verifiedDates,setVerifiedDates]=useState<Record<string,boolean>>({});
   const [availabilityError,setAvailabilityError]=useState(false);
   const [submitError,setSubmitError]=useState('');
   const [isSubmitting,setIsSubmitting]=useState(false);
   const request=useRef<{fingerprint:string;id:string}|null>(null);
+  const bookedTimesForSelectedDate=bookedMap[selectedDate]||NO_BOOKED;
+  // Slots show at once from cached data. "Verified" means a fresh database read for this date arrived.
+  const availabilityVerified=!!verifiedDates[selectedDate];
+  const availabilityReady=!availabilityError;
+  const applyBooked=(date:string,rows:any[])=>{
+    const times=rows.map((r:any)=>r.appointment_time);
+    setBookedMap(prev=>({...prev,[date]:times}));writeBooked(date,times);
+    setVerifiedDates(prev=>({...prev,[date]:true}));setAvailabilityError(false);
+  };
   const refreshAvailability = async (preserveSubmitError = false) => {
-    if(!supabase||!bookingSettings.isEnabled){setAvailabilityReady(false);setAvailabilityError(true);return;}
+    if(!supabase||!bookingSettings.isEnabled){setAvailabilityError(true);return;}
     const {data:rows,error}=await supabase.rpc('get_booked_slots',{p_date:selectedDate});
-    if(error){setAvailabilityReady(false);setAvailabilityError(true);if(!preserveSubmitError)setSubmitError(t('تعذر تحديث المواعيد. راجع العيادة قبل إرسال طلب مختلف.'));return;}
-    setBookedTimes((rows||[]).map((r:any)=>r.appointment_time));setAvailabilityReady(true);setAvailabilityError(false);
+    if(error){setAvailabilityError(true);if(!preserveSubmitError)setSubmitError(t('تعذر تحديث المواعيد. راجع العيادة قبل إرسال طلب مختلف.'));return;}
+    applyBooked(selectedDate,rows||[]);
   };
   useEffect(()=>{
-    let active=true;setAvailabilityReady(false);setAvailabilityError(false);setSelectedTime('');setSubmitError('');
-    if(supabase&&bookingSettings.isEnabled){
-      supabase.rpc('get_booked_slots',{p_date:selectedDate}).then(({data:rows,error})=>{
+    let active=true;setAvailabilityError(false);setSelectedTime('');setSubmitError('');
+    setVerifiedDates(prev=>({...prev,[selectedDate]:false}));
+    const client=supabase;
+    if(client&&bookingSettings.isEnabled){
+      (async()=>{
+        const early=takeEarlyBooked(selectedDate);
+        if(early){const rows=await early;if(!active)return;if(rows){applyBooked(selectedDate,rows);return;}}
+        const {data:rows,error}=await client.rpc('get_booked_slots',{p_date:selectedDate});
         if(!active)return;
         if(error){setAvailabilityError(true);setSubmitError(t('تعذر التحقق من المواعيد. لم يُرسل أي طلب.'));return;}
-        setBookedTimes((rows||[]).map((r:any)=>r.appointment_time));setAvailabilityReady(true);setAvailabilityError(false);
-      });
+        applyBooked(selectedDate,rows||[]);
+      })();
     }
     return()=>{active=false;};
   },[selectedDate,bookingSettings.isEnabled]);
+  // Quietly read the next few days so switching days is instant too.
+  useEffect(()=>{
+    const client=supabase;
+    if(!client||!bookingSettings.isEnabled)return;
+    let active=true;
+    const id=setTimeout(()=>{
+      upcomingDays.slice(0,7).forEach(d=>{
+        if(d.dateStr===selectedDate)return;
+        client.rpc('get_booked_slots',{p_date:d.dateStr}).then(({data:rows,error}:any)=>{
+          if(!active||error)return;
+          const times=(rows||[]).map((r:any)=>r.appointment_time);
+          setBookedMap(prev=>({...prev,[d.dateStr]:times}));writeBooked(d.dateStr,times);
+        });
+      });
+    },600);
+    return()=>{active=false;clearTimeout(id);};
+  },[bookingSettings.isEnabled,upcomingDays]);
 
   // Check if selected date is closed by admin, secretary or holiday
   const selectedDateClosure = useMemo(() => {
@@ -127,9 +161,15 @@ export const PublicBookingModule: React.FC = () => {
     return allSlots.filter((s) => s.isAvailable);
   }, [selectedDate, bookedTimesForSelectedDate, workingHoursConfig, selectedDateClosure, availabilityReady]);
 
+  useEffect(()=>{
+    if(selectedTime&&availabilityVerified&&!availableSlots.some(s=>s.time===selectedTime)){
+      setSelectedTime('');setSubmitError(prev=>prev||t('هذا الموعد لم يعد متاحاً. اختر موعداً آخر.'));
+    }
+  },[availableSlots,availabilityVerified]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if(isSubmitting||!availabilityReady)return;
+    if(isSubmitting||!availabilityVerified)return;
     setSubmitError('');
     if (selectedDateClosure.isClosed) {
       alert(`${t('عذراً، هذا اليوم غير متاح للحجز')} (${isEn ? t('العيادة مغلقة') : (selectedDateClosure.reason || t('العيادة مغلقة'))}). ${t('يرجى اختيار يوم آخر.')}`);
@@ -292,7 +332,6 @@ export const PublicBookingModule: React.FC = () => {
           >
             
             {submitError && <p role="alert" className="p-4 rounded-xl bg-red-50 text-red-800">{submitError}</p>}
-            {!availabilityReady && !submitError && <p role="status">{t('جار التحقق من المواعيد...')}</p>}
             {/* STEP 1: SELECT DATE */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
@@ -347,7 +386,7 @@ export const PublicBookingModule: React.FC = () => {
                   <span>{t('اختر التوقيت المتاح')} ({slotIntervalLabel}):</span>
                 </h3>
                 <span className="text-xs font-bold text-purple-700">
-                  {selectedDateClosure.isClosed ? t('مغلق') : !availabilityReady ? t('جاري تحميل المواعيد...') : isEn ? `${availableSlots.length} ${t('مواعيد شاغرة متاحة')}` : availableSlotsLabelAr(availableSlots.length)}
+                  {selectedDateClosure.isClosed ? t('مغلق') : !availabilityVerified ? '' : isEn ? `${availableSlots.length} ${t('مواعيد شاغرة متاحة')}` : availableSlotsLabelAr(availableSlots.length)}
                 </span>
               </div>
               {selectedDateClosure.isClosed ? (
@@ -356,8 +395,7 @@ export const PublicBookingModule: React.FC = () => {
                   <span>{isEn ? t('نعتذر، العيادة مغلقة في هذا اليوم ولا يتم استقبال حجوزات جديدة.') : (selectedDateClosure.reason || 'نعتذر، العيادة مغلقة في هذا اليوم ولا يتم استقبال حجوزات جديدة.')}</span>
                   <span className="text-[11px] font-normal text-rose-600">{t('يرجى اختيار يوم آخر متاح من الأيام الموضحة بالأعلى.')}</span>
                 </div>
-              ) : !availabilityReady ? (
-                availabilityError ? (
+              ) : availabilityError ? (
                   <div className="p-6 rounded-2xl bg-rose-50 border border-rose-200 text-center space-y-2">
                     <AlertCircle className="w-8 h-8 text-rose-500 mx-auto" />
                     <p className="text-xs sm:text-sm font-bold text-rose-900">
@@ -367,14 +405,6 @@ export const PublicBookingModule: React.FC = () => {
                       {t('يرجى إعادة اختيار اليوم مرة أخرى، أو الاتصال بالعيادة مباشرة إذا استمرت المشكلة.')}
                     </p>
                   </div>
-                ) : (
-                  <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-2" aria-live="polite">
-                    <Clock className="w-8 h-8 text-slate-400 mx-auto animate-pulse" />
-                    <p className="text-xs sm:text-sm font-bold text-slate-600">
-                      {t('جاري تحميل المواعيد المتاحة لهذا اليوم...')}
-                    </p>
-                  </div>
-                )
               ) : availableSlots.length > 0 ? (
                 <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 sm:gap-2.5">
                   {availableSlots.map((slot) => {
@@ -396,6 +426,8 @@ export const PublicBookingModule: React.FC = () => {
                     );
                   })}
                 </div>
+              ) : !availabilityVerified ? (
+                <div className="min-h-[7rem]" aria-hidden="true" />
               ) : (
                 <div className="p-6 rounded-2xl bg-amber-50 border border-amber-200 text-center space-y-2">
                   <AlertCircle className="w-8 h-8 text-amber-500 mx-auto" />
@@ -473,7 +505,7 @@ export const PublicBookingModule: React.FC = () => {
 
               <button
                 type="submit"
-                disabled={!selectedTime || isSubmitting || !availabilityReady}
+                disabled={!selectedTime || isSubmitting || !availabilityVerified}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-purple-700 via-indigo-600 to-brand-royal text-white font-bold text-xs sm:text-sm px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg disabled:opacity-50 disabled:pointer-events-none hover:scale-[1.02] active:scale-[0.98] transition-all"
               >
                 <Calendar className="w-4 h-4 text-brand-lime" />
