@@ -6,6 +6,8 @@ import { readFileSync, writeFileSync, copyFileSync, rmSync, existsSync } from 'n
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 
+// Plain app shell for the other routes (booking, admin, card...), so they never flash home content.
+if (existsSync('dist/index.html')) copyFileSync('dist/index.html', 'dist/app-shell.html');
 const targets = [
   { file: 'dist/index.html', path: '/' },
   { file: 'dist/en/index.html', path: '/en' },
