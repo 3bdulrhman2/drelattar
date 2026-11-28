@@ -35,7 +35,7 @@ export async function persistBooking(client: RpcClient | null, input: BookingInp
   try { result = await client.rpc('book_appointment', {
     p_request_id: requestId, p_patient_name: input.patientName.trim(),
     p_patient_phone: input.patientPhone.trim(), p_date: input.appointmentDate,
-    p_time: input.appointmentTime,
+    p_time: input.appointmentTime, p_booking_type: input.bookingType || 'consultation',
   }); } catch { throw new Error(UNCERTAIN_BOOKING_MESSAGE); }
   const {data, error} = result;
   if (error) {
