@@ -624,6 +624,9 @@ export const FutureBookingTab: React.FC = () => {
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-bold text-white text-sm">{b.patientName}</span>
+                        {b.bookingType === 'followup' && (
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40">إعادة</span>
+                        )}
                     
                     {/* Status Badge */}
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
