@@ -42,12 +42,18 @@ export const NotificationPromptModal: React.FC = () => {
       // Ignore storage error
     }
 
-    // Show after a quick 500ms delay upon entering the site
-    const timer = setTimeout(() => {
-      setIsVisible(true);
-    }, 500);
+    // Show only after the visitor scrolls down a bit, or after 20 seconds
+    const show = () => setIsVisible(true);
+    const onScroll = () => {
+      if (window.scrollY > 400) show();
+    };
+    const timer = setTimeout(show, 20000);
+    window.addEventListener('scroll', onScroll, { passive: true });
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   const handleDismiss = () => {
