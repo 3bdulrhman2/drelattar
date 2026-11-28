@@ -23,7 +23,7 @@ const UNCERTAIN_BOOKING_MESSAGE = 'لم نتأكد من حفظ الطلب. أع�
 const VALIDATION_MESSAGES: Record<string, string> = {
   'Booking closed': 'الحجز الإلكتروني مغلق حالياً. لم يتم حفظ الطلب.',
   'Clinic closed on this date': 'هذا اليوم غير متاح للحجز حسب إعدادات العيادة. لم يتم حفظ الطلب.',
-  'Outside booking window': 'الموعد خارج فترة الحجز المتاحة أو أقرب من 3 ساعات. لم يتم حفظ الطلب.',
+  'Outside booking window': 'الموعد خارج فترة الحجز المتاحة أو أقرب من المهلة المطلوبة قبل الموعد. لم يتم حفظ الطلب.',
   'Invalid appointment time': 'هذا التوقيت غير متاح حسب مواعيد العيادة وفاصل الحجز. لم يتم حفظ الطلب.',
   'Invalid interval': 'تعذر الحجز بسبب إعداد فاصل المواعيد. يرجى التواصل مع العيادة.',
   'Invalid booking input': 'راجع الاسم ورقم الموبايل والموعد. لم يتم حفظ الطلب.',
