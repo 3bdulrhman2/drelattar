@@ -195,7 +195,7 @@ export const PublicBookingModule: React.FC = () => {
 
     // Availability is advisory. The server is authoritative, and a retry must
     // be allowed to recover an already-saved receipt after a lost response.
-    const input={patientName:patientName.trim(),patientPhone:patientPhone.trim(),appointmentDate:selectedDate,appointmentTime:selectedTime};
+    const input={patientName:patientName.trim(),patientPhone:patientPhone.trim(),appointmentDate:selectedDate,appointmentTime:selectedTime,bookingType};
     const fingerprint=JSON.stringify(input);
     if(request.current?.fingerprint!==fingerprint)request.current={fingerprint,id:crypto.randomUUID()};
     setIsSubmitting(true);
