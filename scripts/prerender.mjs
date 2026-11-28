@@ -2,7 +2,7 @@
 // so crawlers and slow connections get real content before any JavaScript runs.
 // The app still mounts normally in the browser and replaces this markup.
 // If anything fails, the plain SPA shell is left untouched and the build continues.
-import { readFileSync, writeFileSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, copyFileSync, rmSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 
