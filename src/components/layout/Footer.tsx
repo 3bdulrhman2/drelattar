@@ -145,7 +145,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateAdmin }) => {
               <div className="flex items-center gap-2.5">
                 <Clock className="w-4 h-4 text-brand-lime shrink-0" />
                 <div>
-                  <p>{t('السبت – الخميس: 1:00 م حتى 9:00 م')}</p>
+                  <p>{t('السبت إلى الخميس: 1:00 م حتى 9:00 م')}</p>
                   <p className="text-[11px] text-slate-400">{t('الجمعة: 4:00 م حتى 10:00 م')}</p>
                 </div>
               </div>
