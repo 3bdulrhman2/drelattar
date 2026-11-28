@@ -150,6 +150,7 @@ export interface FutureBookingSettings {
   startTimeFriday?: string; // "16:00"
   endTimeFriday?: string; // "22:00"
   slotDurationMinutes: number; // 60 for 1 slot per hour
+  minAdvanceHours?: number; // hours before the appointment that booking closes (1,2,3,4,6; default 3). Shared with the clinic app.
   maxAdvanceDays?: number; // e.g. 7, 14, 21, 30 days open ahead for booking
   maxDailyBookings: number;
   instructionText: string;
