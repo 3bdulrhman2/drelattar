@@ -39,9 +39,6 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateBooking }) => {
                 <span className="text-sm sm:text-base font-semibold text-brand-medical">
                   {doctor.title}
                 </span>
-                <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-brand-cyan-light/80 border border-brand-cyan/30 px-3 py-1 text-xs sm:text-sm font-bold text-brand-royal">
-                  {t('سعر الكشف: 250 جنيهاً')}
-                </span>
               </div>
             </div>
 
