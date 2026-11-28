@@ -40,6 +40,7 @@ const OTHER_SERVICES: { ar: string; price: number }[] = [
   { ar: 'جلسة تنفس', price: 25 },
   { ar: 'محلول حديد', price: 100 },
   { ar: 'محلول عادي', price: 25 },
+  { ar: 'تقييم للعملية مع رسم قلب', price: 300 },
 ];
 
 export const PublicBookingModule: React.FC = () => {
