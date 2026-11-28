@@ -117,7 +117,7 @@ export const AppContent: React.FC = () => {
   const navigateToBooking = () => {
     window.history.pushState(null, '', '/booking');
     setRoute('booking');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   // Route: Digital Smart Card (Direct link: /card or /pay)
