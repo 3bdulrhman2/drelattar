@@ -314,6 +314,46 @@ export const FutureBookingTab: React.FC = () => {
           </div>
         </div>
 
+        {/* Minimum notice before appointment (shared with the clinic app: bookingSettings.minAdvanceHours) */}
+        <div className="bg-slate-900/80 p-5 rounded-2xl border border-purple-500/40 space-y-3.5 shadow-inner">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+            <span className="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+              <Clock className="w-4 h-4 text-purple-400 shrink-0" />
+              <span>شرط الحجز قبل الموعد بـ:</span>
+            </span>
+            <span className="text-[11px] text-brand-lime font-bold bg-purple-950/60 border border-purple-500/30 px-3 py-1 rounded-xl">
+              المفعل حالياً: {settings.minAdvanceHours || 3} {(settings.minAdvanceHours || 3) === 1 ? 'ساعة' : 'ساعات'}
+            </span>
+          </div>
+          <p className="text-[11px] text-slate-300">
+            الحد الأدنى لمهلة الحجز قبل موعد الكشف على الموقع. <strong>نفس الإعداد الموجود في برنامج العيادة، وأي تغيير في أحدهما ينعكس على الآخر.</strong>
+          </p>
+          <div className="flex flex-wrap gap-2.5">
+            {[1, 2, 3, 4, 6].map(h => {
+              const isSelected = (settings.minAdvanceHours || 3) === h;
+              return (
+                <button
+                  key={h}
+                  type="button"
+                  onClick={() => {
+                    setSettings(prev => ({ ...prev, minAdvanceHours: h }));
+                    updateBookingSettings({ minAdvanceHours: h });
+                    setSavedNotice(true);
+                    setTimeout(() => setSavedNotice(false), 3000);
+                  }}
+                  className={`px-4 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-purple-600/30 border-purple-400 text-white ring-2 ring-purple-400'
+                      : 'bg-slate-800/80 border-slate-700/70 text-slate-300 hover:border-purple-400/50'
+                  }`}
+                >
+                  {h === 1 ? 'ساعة واحدة' : h === 2 ? 'ساعتان' : `${h} ساعات`}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Max Advance Booking Days Horizon */}
         <div className="bg-slate-900/80 p-5 rounded-2xl border border-purple-500/40 space-y-3.5 shadow-inner">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
@@ -515,7 +555,7 @@ export const FutureBookingTab: React.FC = () => {
               settings.slotDurationMinutes === 45 ? 'كل 45 دقيقة' :
               'كل ساعة - 60 دقيقة'
             }) لمنع أي تكدس للمرضى.</li>
-            <li><strong className="text-white">مهلة 3 ساعات مسبقة:</strong> يشترط على المريض الحجز قبل الموعد بـ 3 ساعات على الأقل، وتُستبعد تلقائياً المواعيد الأقرب من ذلك.</li>
+            <li><strong className="text-white">مهلة الحجز المسبقة ({settings.minAdvanceHours || 3} ساعات):</strong> يشترط على المريض الحجز قبل الموعد بهذه المدة على الأقل، وتُستبعد تلقائياً المواعيد الأقرب من ذلك.</li>
             <li><strong className="text-white">إخفاء الموعد المحجوز:</strong> الموعد الذي يقوم مريض بحجزه يختفي فوراً ولا يمكن لأي مريض آخر حجزه.</li>
             <li><strong className="text-white">التحديث اللحظي للمواعيد:</strong> أي تعديل في ساعات العمل أعلاه ينعكس فورياً وسحابياً على مواعيد الحجز المتاحة بالموقع.</li>
           </ul>
