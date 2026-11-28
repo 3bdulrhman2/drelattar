@@ -245,6 +245,7 @@ export const EN_TEXT: Record<string, string> = {
   'جلسة تنفس': 'Breathing session',
   'محلول حديد': 'Iron drip',
   'محلول عادي': 'Regular drip',
+  'تقييم للعملية مع رسم قلب': 'Pre-operative assessment with ECG',
   'جار التحقق من المواعيد...': 'Checking availability…',
   'اختر يوم الكشف:': 'Choose the day:',
   'متاح لـ': 'Available for the next',
