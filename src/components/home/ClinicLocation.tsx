@@ -25,7 +25,7 @@ export const ClinicLocation: React.FC = () => {
             {t('موقع عيادة الدكتور محمد السيد العطار')}
           </h2>
           <p className="text-sm sm:text-base text-brand-muted">
-            {t('سهولة الوصول وموقع متميز أمام موقف السيارات عند كوبري واحد الصالحية، بحر البقر، مركز الحسينية')}
+            {t('سهولة الوصول وموقع متميز أمام موقف السيارات عند كوبري واحد بحر البقر، مركز الحسينية')}
           </p>
         </div>
 
@@ -59,11 +59,15 @@ export const ClinicLocation: React.FC = () => {
                 <div className="bg-brand-bg rounded-xl p-3.5 space-y-1.5 text-xs sm:text-sm">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-brand-dark">{t('السبت إلى الخميس:')}</span>
-                    <span className="text-brand-royal font-bold">{t('1:00 م – 9:00 م')}</span>
+                    <span className="text-brand-royal font-bold">{t('1:00 م حتى 9:00 م')}</span>
                   </div>
                   <div className="flex items-center justify-between pt-1 border-t border-slate-200/60">
                     <span className="font-semibold text-brand-dark">{t('يوم الجمعة:')}</span>
-                    <span className="text-brand-medical font-bold">{t('4:00 م – 10:00 م')}</span>
+                    <span className="text-brand-medical font-bold">{t('4:00 م حتى 10:00 م')}</span>
+                  </div>
+                  <div className="flex items-center justify-between pt-1 border-t border-slate-200/60">
+                    <span className="font-semibold text-brand-dark">{t('سعر الكشف:')}</span>
+                    <span className="text-brand-royal font-bold">{t('250 جنيهاً')}</span>
                   </div>
                 </div>
               </div>
