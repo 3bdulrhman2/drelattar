@@ -151,7 +151,7 @@ export const ContactSection: React.FC = () => {
                 <div className="pt-2 flex items-center gap-3 text-xs text-white/90">
                   <Clock className="w-4 h-4 text-brand-lime shrink-0" />
                   <span>
-                    {t('السبت – الخميس: 1:00 م حتى 9:00 م | الجمعة: 4:00 م حتى 10:00 م')}
+                    {t('السبت إلى الخميس: 1:00 م حتى 9:00 م | الجمعة: 4:00 م حتى 10:00 م')}
                   </span>
                 </div>
               </div>
