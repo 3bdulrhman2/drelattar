@@ -30,7 +30,7 @@ export const EN_TEXT: Record<string, string> = {
   'تغيير اللغة': 'Change language',
   'القائمة الرئيسية': 'Main menu',
   'مواعيد العمل:': 'Working hours:',
-  'الجمعة: 4:00 م - 10:00 م': 'Friday: 4:00 PM – 10:00 PM',
+  'الجمعة: 4:00 م حتى 10:00 م': 'Friday: 4:00 PM – 10:00 PM',
   'فرع واحد مجهز لاستقبالكم': 'One fully equipped branch',
   'اتصال بالعيادة': 'Call the clinic',
   'هاتف الدكتور': "Doctor's phone",
@@ -44,15 +44,19 @@ export const EN_TEXT: Record<string, string> = {
   '(الطبيب)': '(Doctor)',
   'عيادة متخصصة في أمراض الباطنة العامة والعناية المركزة والحالات الحرجة. نقدم رعاية طبية شاملة ومتابعة دقيقة لمرضى السكري، ضغط الدم، القلب، الصدر، وجلسات التنفس والأكسجين.':
     'A clinic specialising in general internal medicine, intensive care and critical cases. We provide thorough medical care and close follow-up for diabetes, blood pressure, heart and chest conditions, plus nebuliser and oxygen therapy sessions.',
-  'السبت – الخميس: 1:00 م حتى 9:00 م': 'Saturday – Thursday: 1:00 PM to 9:00 PM',  'الجمعة: 4:00 م حتى 10:00 م': 'Friday: 4:00 PM to 10:00 PM',
+  'السبت – الخميس: 1:00 م حتى 9:00 م': 'Saturday – Thursday: 1:00 PM to 9:00 PM',
   'السبت – الخميس: 1:00 م حتى 9:00 م | الجمعة: 4:00 م حتى 10:00 م':
     'Saturday – Thursday: 1:00 PM to 9:00 PM | Friday: 4:00 PM to 10:00 PM',
-  'السبت إلى الخميس: 1:00 م - 9:00 م | الجمعة: 4:00 م - 10:00 م':
+  'السبت إلى الخميس: 1:00 م حتى 9:00 م | الجمعة: 4:00 م حتى 10:00 م':
     'Saturday to Thursday: 1:00 PM – 9:00 PM | Friday: 4:00 PM – 10:00 PM',
   'السبت إلى الخميس:': 'Saturday to Thursday:',
   'يوم الجمعة:': 'Friday:',
-  '1:00 م – 9:00 م': '1:00 PM – 9:00 PM',
-  '4:00 م – 10:00 م': '4:00 PM – 10:00 PM',
+  '1:00 م حتى 9:00 م': '1:00 PM – 9:00 PM',
+  'سعر الكشف: 250 جنيهاً': 'Consultation fee: 250 EGP',
+  'سعر الكشف:': 'Consultation fee:',
+  'سعر الكشف': 'Consultation fee',
+  '250 جنيهاً': '250 EGP',
+  '4:00 م حتى 10:00 م': '4:00 PM – 10:00 PM',
 
   // Social platforms
   فيسبوك: 'Facebook',
@@ -61,8 +65,8 @@ export const EN_TEXT: Record<string, string> = {
   'خرائط Google': 'Google Maps',
 
   // Hero
-  'عيادة معتمدة – فرع كوبري واحد الصالحية، الحسينية':
-    'Accredited clinic – Kobri Wahid El-Salhia branch, Al-Husseiniya',
+  'عيادة معتمدة – فرع كوبري واحد بحر البقر، الحسينية':
+    'Accredited clinic – Kobri Wahid Bahr El-Baqar branch, Al-Husseiniya',
   'رعايتك الصحية': 'Your health care',
   'تبدأ من هنا': 'starts here',
   'رعاية طبية متخصصة في أمراض الباطنة العامة والعناية المركزة والحالات الحرجة، بخبرة واهتمام بصحتك.':
@@ -169,8 +173,8 @@ export const EN_TEXT: Record<string, string> = {
   // Location
   'المقر والموقع الجغرافي': 'Address and location',
   'موقع عيادة الدكتور محمد السيد العطار': 'Dr. Mohamed El Sayed El Attar Clinic location',
-  'سهولة الوصول وموقع متميز أمام موقف السيارات عند كوبري واحد الصالحية، بحر البقر، مركز الحسينية':
-    'Easy to reach, right in front of the car park at Kobri Wahid El-Salhia, Bahr El-Baqar, Al-Husseiniya Center.',
+  'سهولة الوصول وموقع متميز أمام موقف السيارات عند كوبري واحد بحر البقر، مركز الحسينية':
+    'Easy to reach, right in front of the car park at Kobri Wahid Bahr El-Baqar, Al-Husseiniya Center.',
   'العنوان التفصيلي:': 'Full address:',
   'علامة مميزة:': 'Landmark:',
   '(فرع واحد مجهز).': '(one fully equipped branch).',
@@ -203,8 +207,8 @@ export const EN_TEXT: Record<string, string> = {
   'تابع الدكتور محمد السيد العطار للاطلاع على النصائح الطبية والتوعية الصحية بأمراض الباطنة والوقاية:':
     'Follow Dr. Mohamed El Sayed El Attar for medical advice and health awareness on internal medicine and prevention:',
   'الزيارة المباشرة للعيادة:': 'Walk-in visits:',
-  'لا يتطلب الكشف حجزا مسبقا إلزامياً؛ نرحب بزيارتكم مباشرة في كوبري واحد الصالحية، أمام موقف السيارات، بحر البقر، مركز الحسينية.':
-    'A consultation does not require a prior booking; you are welcome to visit us at Kobri Wahid El-Salhia, in front of the car park, Bahr El-Baqar, Al-Husseiniya Center.',
+  'لا يتطلب الكشف حجزا مسبقا إلزامياً؛ نرحب بزيارتكم مباشرة في كوبري واحد بحر البقر، أمام موقف السيارات، مركز الحسينية.':
+    'A consultation does not require a prior booking; you are welcome to visit us at Kobri Wahid Bahr El-Baqar, in front of the car park, Al-Husseiniya Center.',
 
   // Booking module
   'نظام الحجز المسبق الإلكتروني': 'Online booking',
@@ -351,9 +355,9 @@ const EN_CLINIC: Pick<
 > = {
   name: 'Dr. Mohamed El Sayed El Attar Clinic',
   address:
-    'Kobri Wahid El-Salhia – in front of the car park – Bahr El-Baqar – Al-Husseiniya Center – Al-Sharqia Governorate – Egypt',
-  landmark: 'In front of the car park, Kobri Wahid El-Salhia',
-  city: 'Bahr El-Baqar – Al-Husseiniya Center',
+    'Kobri Wahid Bahr El-Baqar – in front of the car park – Al-Husseiniya Center – Al-Sharqia Governorate – Egypt',
+  landmark: 'In front of the car park, Kobri Wahid Bahr El-Baqar',
+  city: 'Al-Husseiniya Center',
   governorate: 'Al-Sharqia Governorate',
   country: 'Egypt',
   hoursRegular: 'Saturday to Thursday: 1:00 PM – 9:00 PM',
@@ -464,7 +468,7 @@ const EN_FAQ: Record<string, { question: string; answer: string }> = {
   'faq-2': {
     question: 'Where is Dr. Mohamed El Sayed El Attar’s clinic?',
     answer:
-      'The clinic is at Kobri Wahid El-Salhia – in front of the car park – Bahr El-Baqar – Al-Husseiniya Center – Al-Sharqia Governorate – Egypt. It is one fully equipped branch.',
+      'The clinic is at Kobri Wahid Bahr El-Baqar – in front of the car park – Al-Husseiniya Center – Al-Sharqia Governorate – Egypt. It is one fully equipped branch.',
   },
   'faq-3': {
     question: 'What are the clinic’s working hours?',
