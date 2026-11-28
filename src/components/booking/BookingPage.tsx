@@ -228,7 +228,19 @@ export const BookingPage: React.FC<BookingPageProps> = ({
               <div className="text-right">
                 <h4 className="text-xs font-bold text-brand-dark">{t('مواعيد العمل')}</h4>
                 <p className="text-[11px] text-brand-muted mt-0.5 leading-relaxed">
-                  {t('السبت إلى الخميس: 1:00 م - 9:00 م | الجمعة: 4:00 م - 10:00 م')}
+                  {t('السبت إلى الخميس: 1:00 م حتى 9:00 م | الجمعة: 4:00 م حتى 10:00 م')}
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-brand-border/80 shadow-xs flex items-start gap-3">
+              <div className="w-10 h-10 rounded-xl bg-brand-lime-light text-brand-royal flex items-center justify-center shrink-0">
+                <Stethoscope className="w-5 h-5" />
+              </div>
+              <div className="text-right">
+                <h4 className="text-xs font-bold text-brand-dark">{t('سعر الكشف')}</h4>
+                <p className="text-[11px] text-brand-muted mt-0.5 leading-relaxed">
+                  {t('250 جنيهاً')}
                 </p>
               </div>
             </div>
