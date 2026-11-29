@@ -15,6 +15,7 @@ import { useSiteContent, useLang } from '../../i18n';
 import { useBookingContent } from '../../lib/bookingCache';
 import { PublicBookingModule } from '../home/PublicBookingModule';
 import { Footer } from '../layout/Footer';
+import { isPreviewMode } from '../../lib/previewMode';
 import { QuickCallFloating } from '../home/QuickCallFloating';
 
 interface BookingPageProps {
@@ -35,6 +36,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
   }, [isBackendSynced]);
   const { t, dir, isEn } = useLang();
   const { doctor, clinic, bookingSettings } = data;
+  const preview = isPreviewMode();
 
   useEffect(() => {
     document.title = `${t('حجز موعد')} | ${doctor.nameAr}`;
@@ -47,7 +49,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
     <div className="min-h-screen flex flex-col bg-brand-bg text-brand-dark selection:bg-purple-100 selection:text-purple-900" dir={dir}>
       
       {/* Top Header Bar for Booking Page */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-border/60 shadow-soft py-3 px-4 sm:px-6 lg:px-8">
+      <header className={`sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-border/60 shadow-soft ${preview ? 'py-2' : 'py-3'} sm:py-3 px-4 sm:px-6 lg:px-8`}>
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
           
           {/* Back to Home Button */}
@@ -91,11 +93,11 @@ export const BookingPage: React.FC<BookingPageProps> = ({
       </header>
 
       {/* Main Content Area */}
-      <main className="flex-1 py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto space-y-8">
+      <main className={`flex-1 ${preview ? 'py-3' : 'py-8'} sm:py-12 px-4 sm:px-6 lg:px-8`}>
+        <div className={`max-w-5xl mx-auto ${preview ? 'space-y-4' : 'space-y-8'} sm:space-y-8`}>
 
           {/* Breadcrumb / Notice */}
-          <div className="flex items-center justify-between text-xs text-brand-muted">
+          <div className={`${preview ? 'hidden sm:flex' : 'flex'} items-center justify-between text-xs text-brand-muted`}>
             <div className="flex items-center gap-1.5">
               <button onClick={onBackToSite} className="hover:text-brand-royal flex items-center gap-1">
                 <Home className="w-3.5 h-3.5" />
