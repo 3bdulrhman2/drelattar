@@ -146,33 +146,96 @@ class _ReceptionTabState extends State<ReceptionTab> {
   Future<void> _add() async {
     if (widget.previewAppointments != null) return;
     final controller = TextEditingController();
+    final ageController = TextEditingController();
     final request = ReceptionService.requestId();
-    final name = await showDialog<String>(
+    List<({String id, String label})> saved = [];
+    try {
+      saved = await ReceptionService.addresses();
+    } catch (_) {}
+    if (!mounted) return;
+    String? address;
+    final result = await showDialog<({String name, int? age, String? address})>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('إضافة مريض لقائمة انتظار اليوم'),
-        content: TextField(
-          controller: controller,
-          maxLength: 120,
-          decoration: const InputDecoration(labelText: 'اسم المريض'),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setD) => AlertDialog(
+          title: const Text('إضافة مريض لقائمة انتظار اليوم'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: controller,
+                  maxLength: 120,
+                  decoration: const InputDecoration(labelText: 'اسم المريض'),
+                ),
+                TextField(
+                  controller: ageController,
+                  keyboardType: TextInputType.number,
+                  maxLength: 3,
+                  decoration: const InputDecoration(labelText: 'السن (اختياري)'),
+                ),
+                DropdownButtonFormField<String?>(
+                  key: ValueKey(saved.length),
+                  initialValue: address,
+                  isExpanded: true,
+                  decoration: const InputDecoration(labelText: 'العنوان (اختياري)'),
+                  items: [
+                    const DropdownMenuItem<String?>(
+                      value: null,
+                      child: Text('بدون عنوان'),
+                    ),
+                    ...saved.map(
+                      (a) => DropdownMenuItem<String?>(
+                        value: a.label,
+                        child: Text(a.label, overflow: TextOverflow.ellipsis),
+                      ),
+                    ),
+                  ],
+                  onChanged: (v) => setD(() => address = v),
+                ),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    onPressed: () async {
+                      await _manageAddresses(ctx);
+                      try {
+                        final fresh = await ReceptionService.addresses();
+                        setD(() {
+                          saved = fresh;
+                          if (!saved.any((a) => a.label == address)) address = null;
+                        });
+                      } catch (_) {}
+                    },
+                    icon: const Icon(Icons.edit_location_alt_outlined, size: 18),
+                    label: const Text('إدارة العناوين'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('إلغاء'),
+            ),
+            FilledButton(
+              onPressed: () {
+                final v = controller.text.trim();
+                if (v.length < 2) return;
+                final ageText = ageController.text.trim();
+                final age = int.tryParse(ageText);
+                if (ageText.isNotEmpty && (age == null || age > 120)) return;
+                Navigator.pop(ctx, (name: v, age: age, address: address));
+              },
+              child: const Text('إضافة للانتظار'),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('إلغاء'),
-          ),
-          FilledButton(
-            onPressed: () {
-              final v = controller.text.trim();
-              if (v.length < 2) return;
-              Navigator.pop(ctx, v);
-            },
-            child: const Text('إضافة للانتظار'),
-          ),
-        ],
       ),
     );
     controller.dispose();
+    ageController.dispose();
+    final name = result?.name;
     if (name == null || !mounted) return;
     // Optimistic: the patient shows in the queue at once; the server save runs in the background.
     final nowLocal = _snapshot == null
@@ -190,12 +253,100 @@ class _ReceptionTabState extends State<ReceptionTab> {
       _pendingAdds[request] = temp;
       _mergePending();
     });
-    unawaited(_saveAdd(request, name));
+    unawaited(_saveAdd(request, name, result!.age, result.address));
   }
 
-  Future<void> _saveAdd(String request, String name) async {
+  Future<void> _manageAddresses(BuildContext context) async {
+    final input = TextEditingController();
+    var list = <({String id, String label})>[];
     try {
-      final saved = await ReceptionService.add(request, name);
+      list = await ReceptionService.addresses();
+    } catch (_) {}
+    if (!context.mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setM) => AlertDialog(
+          title: const Text('العناوين المحفوظة'),
+          content: SizedBox(
+            width: double.maxFinite,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: input,
+                        maxLength: 300,
+                        decoration: const InputDecoration(labelText: 'عنوان جديد'),
+                      ),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.add_circle),
+                      tooltip: 'إضافة',
+                      onPressed: () async {
+                        final v = input.text.trim();
+                        if (v.length < 2) return;
+                        try {
+                          await ReceptionService.addAddress(v);
+                          final fresh = await ReceptionService.addresses();
+                          input.clear();
+                          setM(() => list = fresh);
+                        } catch (_) {}
+                      },
+                    ),
+                  ],
+                ),
+                Flexible(
+                  child: ListView(
+                    shrinkWrap: true,
+                    children: list
+                        .map(
+                          (a) => ListTile(
+                            dense: true,
+                            title: Text(a.label),
+                            trailing: IconButton(
+                              icon: const Icon(Icons.delete_outline, color: Colors.red),
+                              tooltip: 'حذف',
+                              onPressed: () async {
+                                try {
+                                  await ReceptionService.deleteAddress(a.id);
+                                  final fresh = await ReceptionService.addresses();
+                                  setM(() => list = fresh);
+                                } catch (_) {}
+                              },
+                            ),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('تم')),
+          ],
+        ),
+      ),
+    );
+    input.dispose();
+  }
+
+  Future<void> _saveAdd(
+    String request,
+    String name,
+    int? age,
+    String? address,
+  ) async {
+    try {
+      final saved = await ReceptionService.add(
+        request,
+        name,
+        age: age,
+        address: address,
+      );
       _pendingAdds.remove(request);
       await _load();
       if (!mounted) return;
