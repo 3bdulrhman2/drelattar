@@ -7,6 +7,9 @@ class Appointment {
   final String? notes;
   final String status; // 'pending' | 'confirmed' | 'cancelled' | 'completed'
   final String createdAt;
+  final String bookingType; // 'consultation' | 'followup'
+  final int? patientAge;
+  final String? patientAddress;
 
   Appointment({
     required this.id,
@@ -17,6 +20,9 @@ class Appointment {
     this.notes,
     required this.status,
     required this.createdAt,
+    this.bookingType = 'consultation',
+    this.patientAge,
+    this.patientAddress,
   });
 
   factory Appointment.fromJson(Map<String, dynamic> json) {
@@ -29,6 +35,11 @@ class Appointment {
       notes: json['notes']?.toString(),
       status: json['status']?.toString() ?? 'pending',
       createdAt: json['created_at']?.toString() ?? json['createdAt']?.toString() ?? '',
+      bookingType: json['booking_type']?.toString() == 'followup' ? 'followup' : 'consultation',
+      patientAge: int.tryParse(json['patient_age']?.toString() ?? ''),
+      patientAddress: (json['patient_address']?.toString().trim().isEmpty ?? true)
+          ? null
+          : json['patient_address'].toString().trim(),
     );
   }
 
@@ -42,6 +53,9 @@ class Appointment {
       'notes': notes,
       'status': status,
       'created_at': createdAt,
+      'booking_type': bookingType,
+      'patient_age': patientAge,
+      'patient_address': patientAddress,
     };
   }
 
@@ -55,6 +69,9 @@ class Appointment {
       notes: notes,
       status: status ?? this.status,
       createdAt: createdAt,
+      bookingType: bookingType,
+      patientAge: patientAge,
+      patientAddress: patientAddress,
     );
   }
 }
