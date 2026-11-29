@@ -98,7 +98,7 @@ class _AdminHomeTabState extends State<AdminHomeTab> {
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
         children: [
           Text(
-            context.night ? 'غرفة التحكم' : 'كل العيادة في نظرة',
+            'كل العيادة في نظرة',
             style: TextStyle(
               fontSize: 25,
               fontWeight: FontWeight.bold,
@@ -125,66 +125,23 @@ class _AdminHomeTabState extends State<AdminHomeTab> {
                   style: const TextStyle(color: Colors.white70, fontSize: 12),
                 ),
                 const SizedBox(height: 12),
-                if (context.night)
-                  Text(
-                    '$pending طلبات جديدة',
-                    style: const TextStyle(
-                      fontSize: 27,
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  )
-                else
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.baseline,
-                    textBaseline: TextBaseline.alphabetic,
-                    children: [
-                      Text(
-                        '$pending',
-                        style: const TextStyle(
-                          fontSize: 48,
-                          height: 1.3,
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(width: 9),
-                      const Text(
-                        'حجوزات',
-                        style: TextStyle(color: Colors.white, fontSize: 14),
-                      ),
-                    ],
+                Text(
+                  '$pending حجوزات جديدة',
+                  style: const TextStyle(
+                    fontSize: 27,
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
                   ),
+                ),
                 const SizedBox(height: 14),
-                if (context.night)
-                  FilledButton(
-                    onPressed: widget.onNavigateToBookings,
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.lime,
-                      foregroundColor: AppColors.darker,
-                    ),
-                    child: const Text('فتح الطلبات'),
-                  )
-                else
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        '$confirmed مؤكدة',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 11,
-                        ),
-                      ),
-                      Text(
-                        '$pending تحتاج مراجعتك',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 11,
-                        ),
-                      ),
-                    ],
+                FilledButton(
+                  onPressed: widget.onNavigateToBookings,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppColors.lime,
+                    foregroundColor: AppColors.darker,
                   ),
+                  child: const Text('فتح الحجوزات'),
+                ),
               ],
             ),
           ),
@@ -194,9 +151,9 @@ class _AdminHomeTabState extends State<AdminHomeTab> {
               Expanded(
                 child: _stat(
                   context,
-                  context.night ? 'بانتظار التأكيد' : 'بانتظار التأكيد',
+                  'بانتظار التأكيد',
                   '$pending',
-                  context.night ? 'اليوم' : 'راجع الطلبات',
+                  'اليوم',
                   widget.onNavigateToBookings,
                 ),
               ),
@@ -386,6 +343,7 @@ class _AdminHomeTabState extends State<AdminHomeTab> {
       ),
     );
   }
+
   Widget _quick(
     BuildContext context,
     IconData icon,
