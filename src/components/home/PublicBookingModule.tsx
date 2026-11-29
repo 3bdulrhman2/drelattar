@@ -107,6 +107,9 @@ export const PublicBookingModule: React.FC = () => {
   const [verifiedDates,setVerifiedDates]=useState<Record<string,boolean>>({});
   const [availabilityError,setAvailabilityError]=useState(false);
   const [submitError,setSubmitError]=useState('');
+  const preview=isPreviewMode();
+  const [phoneError,setPhoneError]=useState('');
+  const [showAllDays,setShowAllDays]=useState(false);
   const [isSubmitting,setIsSubmitting]=useState(false);
   const request=useRef<{fingerprint:string;id:string}|null>(null);
   const bookedTimesForSelectedDate=bookedMap[selectedDate]||NO_BOOKED;
@@ -181,6 +184,18 @@ export const PublicBookingModule: React.FC = () => {
     }
   },[availableSlots,availabilityVerified]);
 
+  // Preview only: accept Arabic digits, +20 / 0020 prefixes, and check for an Egyptian mobile number.
+  const normalizePhone = (raw: string) => {
+    let v = raw
+      .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+      .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
+      .replace(/[^0-9+]/g, '');
+    if (v.startsWith('+20')) v = '0' + v.slice(3);
+    else if (v.startsWith('0020')) v = '0' + v.slice(4);
+    return v.replace(/\+/g, '');
+  };
+  const isValidEgyptMobile = (v: string) => /^01[0125]\d{8}$/.test(v);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if(isSubmitting||!availabilityVerified)return;
@@ -196,7 +211,11 @@ export const PublicBookingModule: React.FC = () => {
 
     // Availability is advisory. The server is authoritative, and a retry must
     // be allowed to recover an already-saved receipt after a lost response.
-    const input={patientName:patientName.trim(),patientPhone:patientPhone.trim(),appointmentDate:selectedDate,appointmentTime:selectedTime,bookingType};
+    if (preview && !isValidEgyptMobile(normalizePhone(patientPhone))) {
+      setPhoneError(t('رقم الموبايل غير صحيح. اكتب 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015.'));
+      return;
+    }
+    const input={patientName:patientName.trim(),patientPhone:preview?normalizePhone(patientPhone):patientPhone.trim(),appointmentDate:selectedDate,appointmentTime:selectedTime,bookingType};
     const fingerprint=JSON.stringify(input);
     if(request.current?.fingerprint!==fingerprint)request.current={fingerprint,id:crypto.randomUUID()};
     setIsSubmitting(true);
@@ -237,7 +256,7 @@ export const PublicBookingModule: React.FC = () => {
 
   if (!bookingSettings.isEnabled) return null;
   return (
-    <section id="booking" className="py-16 lg:py-24 bg-gradient-to-b from-white via-purple-50/30 to-brand-bg relative overflow-hidden">
+    <section id="booking" className={`${preview ? 'py-4 lg:py-24' : 'py-16 lg:py-24'} bg-gradient-to-b from-white via-purple-50/30 to-brand-bg relative overflow-hidden`}>
       
       {/* Background Glow Orbs */}
       <div className="absolute top-1/4 right-0 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl pointer-events-none" />
@@ -246,17 +265,17 @@ export const PublicBookingModule: React.FC = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         
         {/* Section Heading */}
-        <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-100 text-purple-900 border border-purple-200 text-xs font-bold shadow-xs">
+        <div className={`text-center max-w-2xl mx-auto ${preview ? 'mb-4 space-y-1' : 'mb-10 space-y-3'}`}>
+          <div className={`${preview ? 'hidden sm:inline-flex' : 'inline-flex'}  items-center gap-2 px-4 py-1.5 rounded-full bg-purple-100 text-purple-900 border border-purple-200 text-xs font-bold shadow-xs`}>
             <Calendar className="w-4 h-4 text-purple-700" />
             <span>{t('نظام الحجز المسبق الإلكتروني')}</span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-brand-dark leading-tight">
+          <h2 className={`${preview ? 'text-lg' : 'text-2xl'} sm:text-3xl lg:text-4xl font-black text-brand-dark leading-tight`}>
             {t('احجز موعد كشفك مسبقاً بكل سهولة')}
           </h2>
 
-          <p className="text-xs sm:text-sm md:text-base text-brand-muted leading-relaxed">
+          <p className={`${preview ? 'hidden sm:block ' : ''}text-xs sm:text-sm md:text-base text-brand-muted leading-relaxed`}>
             {t('اختر الموعد المناسب لك من المواعيد المتاحة', 'Choose the appointment that suits you from the available slots')}
           </p>
         </div>
@@ -357,7 +376,7 @@ export const PublicBookingModule: React.FC = () => {
           /* MAIN BOOKING FORM */
           <form
             onSubmit={handleSubmit}
-            className="bg-white rounded-3xl p-6 sm:p-10 border border-brand-border/80 shadow-soft space-y-8 text-right"
+            className={`bg-white rounded-3xl ${preview ? 'p-4 space-y-5' : 'p-6 space-y-8'} sm:p-10 border border-brand-border/80 shadow-soft sm:space-y-8 text-right`}
           >
             
             {submitError && <p role="alert" className="p-4 rounded-xl bg-red-50 text-red-800">{submitError}</p>}
@@ -372,8 +391,8 @@ export const PublicBookingModule: React.FC = () => {
               </div>
 
               {/* Day selection pills carousel */}
-              <div className="flex items-center gap-2 overflow-x-auto pb-2 pt-1 no-scrollbar">
-                {upcomingDays.map((day) => {
+              <div className={preview ? 'grid grid-cols-4 gap-2 pt-1' : 'flex items-center gap-2 overflow-x-auto pb-2 pt-1 no-scrollbar'}>
+                {(preview && !showAllDays ? upcomingDays.slice(0, 8) : upcomingDays).map((day) => {
                   const isSelected = selectedDate === day.dateStr;
                   const dayClosure = isDateClosed(day.dateStr, bookingSettings);
                   return (
@@ -384,7 +403,7 @@ export const PublicBookingModule: React.FC = () => {
                         setSelectedDate(day.dateStr);
                         setSelectedTime(''); // Reset selected time when date changes
                       }}
-                      className={`shrink-0 px-4 py-2.5 rounded-2xl border text-center transition-all ${
+                      className={`${preview ? 'min-w-0 px-1 py-2' : 'shrink-0 px-4 py-2.5'} rounded-2xl border text-center transition-all ${
                         isSelected
                           ? 'bg-purple-700 border-purple-700 text-white shadow-md scale-[1.02]'
                           : dayClosure.isClosed
@@ -405,6 +424,11 @@ export const PublicBookingModule: React.FC = () => {
                   );
                 })}
               </div>
+              {preview && upcomingDays.length > 8 && (
+                <button type="button" onClick={() => setShowAllDays(v => !v)} className="w-full text-xs font-bold text-purple-700 py-1.5">
+                  {showAllDays ? t('عرض أيام أقل') : t('عرض باقي الأيام')}
+                </button>
+              )}
             </div>
 
             {/* STEP 2: SELECT TIME SLOT (1 SLOT PER HOUR - DISAPPEARS WHEN BOOKED) */}
@@ -514,12 +538,14 @@ export const PublicBookingModule: React.FC = () => {
                       type="tel"
                       required
                       value={patientPhone}
-                      onChange={(e) => setPatientPhone(e.target.value)}
+                      onChange={(e) => { setPatientPhone(preview ? normalizePhone(e.target.value) : e.target.value); if (phoneError) setPhoneError(''); }}
+                      {...(preview ? { inputMode: 'numeric' as const, autoComplete: 'tel', maxLength: 14, 'aria-invalid': !!phoneError } : {})}
                       placeholder="010xxxxxxxx"
                       className="w-full bg-slate-50 border border-slate-200 rounded-xl pr-10 pl-3 py-2.5 text-xs sm:text-sm text-brand-dark placeholder-slate-400 focus:outline-hidden focus:border-purple-600 focus:bg-white transition-colors text-right"
                     />
                     <Phone className="w-4 h-4 text-slate-400 absolute right-3.5 top-3" />
                   </div>
+                  {preview && phoneError && <p role="alert" className="mt-1.5 text-xs font-bold text-red-600">{phoneError}</p>}
                 </div>
 
 
