@@ -107,7 +107,7 @@ export const PublicBookingModule: React.FC = () => {
   const [verifiedDates,setVerifiedDates]=useState<Record<string,boolean>>({});
   const [availabilityError,setAvailabilityError]=useState(false);
   const [submitError,setSubmitError]=useState('');
-  const preview=isPreviewMode();
+  const preview=isPreviewMode()||(typeof window!=='undefined'&&/^\/book(ing)?\/?$/i.test(window.location.pathname));
   const [phoneError,setPhoneError]=useState('');
   const [showAllDays,setShowAllDays]=useState(false);
   const [isSubmitting,setIsSubmitting]=useState(false);
