@@ -272,7 +272,7 @@ export const PublicBookingModule: React.FC = () => {
           </div>
 
           <h2 className={`${preview ? 'text-lg' : 'text-2xl'} sm:text-3xl lg:text-4xl font-black text-brand-dark leading-tight`}>
-            {t('احجز موعد كشفك مسبقاً بكل سهولة')}
+            {preview && !isEn ? <>احجز موعد كشفك مسبقاً<br />بكل سهولة</> : t('احجز موعد كشفك مسبقاً بكل سهولة')}
           </h2>
 
           <p className={`${preview ? 'hidden sm:block ' : ''}text-xs sm:text-sm md:text-base text-brand-muted leading-relaxed`}>
@@ -391,7 +391,7 @@ export const PublicBookingModule: React.FC = () => {
               </div>
 
               {/* Day selection pills carousel */}
-              <div className={preview ? 'grid grid-cols-4 gap-2 pt-1' : 'flex items-center gap-2 overflow-x-auto pb-2 pt-1 no-scrollbar'}>
+              <div className={preview ? 'flex flex-wrap justify-center gap-2 pt-1' : 'flex items-center gap-2 overflow-x-auto pb-2 pt-1 no-scrollbar'}>
                 {(preview && !showAllDays ? upcomingDays.slice(0, 8) : upcomingDays).map((day) => {
                   const isSelected = selectedDate === day.dateStr;
                   const dayClosure = isDateClosed(day.dateStr, bookingSettings);
@@ -403,7 +403,7 @@ export const PublicBookingModule: React.FC = () => {
                         setSelectedDate(day.dateStr);
                         setSelectedTime(''); // Reset selected time when date changes
                       }}
-                      className={`${preview ? 'min-w-0 px-1 py-2' : 'shrink-0 px-4 py-2.5'} rounded-2xl border text-center transition-all ${
+                      className={`${preview ? 'min-w-0 w-[calc(25%-6px)] px-1 py-2' : 'shrink-0 px-4 py-2.5'} rounded-2xl border text-center transition-all ${
                         isSelected
                           ? 'bg-purple-700 border-purple-700 text-white shadow-md scale-[1.02]'
                           : dayClosure.isClosed
@@ -459,7 +459,7 @@ export const PublicBookingModule: React.FC = () => {
                     </p>
                   </div>
               ) : availableSlots.length > 0 ? (
-                <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 sm:gap-2.5">
+                <div className={preview ? 'flex flex-wrap justify-center gap-2 sm:grid sm:grid-cols-4 md:grid-cols-6 sm:gap-2.5' : 'grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 sm:gap-2.5'}>
                   {availableSlots.map((slot) => {
                     const isSelected = selectedTime === slot.time;
                     return (
@@ -467,7 +467,7 @@ export const PublicBookingModule: React.FC = () => {
                         key={slot.time}
                         type="button"
                         onClick={() => setSelectedTime(slot.time)}
-                        className={`py-2.5 px-3 rounded-xl border text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+                        className={`${preview ? 'w-[calc(50%-4px)] sm:w-auto ' : ''}py-2.5 px-3 rounded-xl border text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
                           isSelected
                             ? 'bg-emerald-600 border-emerald-600 text-white shadow-md scale-105'
                             : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-emerald-50 hover:border-emerald-300'
