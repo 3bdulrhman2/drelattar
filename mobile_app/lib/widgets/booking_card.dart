@@ -58,13 +58,37 @@ class BookingCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              child: Text(
-                appointment.patientName,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: context.ink,
-                ),
+              child: Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      appointment.patientName,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: context.ink,
+                      ),
+                    ),
+                  ),
+                  if (appointment.bookingType == 'followup') ...[
+                    const SizedBox(width: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFEF3C7),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: const Text(
+                        'إعادة',
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF92400E),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
               ),
             ),
             const SizedBox(width: 8),
@@ -189,6 +213,22 @@ class BookingCard extends StatelessWidget {
                       style: const TextStyle(fontSize: 12),
                     ),
                   ),
+                  if (appointment.patientAge != null)
+                    PopupMenuItem(
+                      enabled: false,
+                      child: Text(
+                        'السن: ${appointment.patientAge}',
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                    ),
+                  if (appointment.patientAddress != null)
+                    PopupMenuItem(
+                      enabled: false,
+                      child: Text(
+                        'العنوان: ${appointment.patientAddress}',
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                    ),
                   const PopupMenuItem(
                     value: 'call',
                     child: Text('اتصال هاتفي'),
