@@ -30,7 +30,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateBooking }) => {
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-cyan-light/80 border border-brand-cyan/30 text-brand-royal text-xs sm:text-sm font-semibold">
               <span className="w-2 h-2 rounded-full bg-brand-cyan animate-pulse" />
               <ShieldCheck className="w-4 h-4 text-brand-medical" />
-              <span>{t('عيادة معتمدة من نقابة الأطباء – فرع كوبري واحد بحر البقر')}</span>
+              <span>{t('عيادة معتمدة من نقابة الأطباء')}</span>
             </div>
 
             {/* Main Headline */}
