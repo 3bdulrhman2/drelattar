@@ -23,12 +23,15 @@ import { SecretaryDashboard } from './components/secretary/SecretaryDashboard';
 import { ClinicNoticeBanner } from './components/layout/ClinicNoticeBanner';
 import { NotificationPromptModal } from './components/layout/NotificationPromptModal';
 import type { SecretaryAccount } from './types';
+import { PREVIEW_BASE, isPreviewPath, isPreviewMode } from './lib/previewMode';
 import { Bell } from 'lucide-react';
 
 type AppRoute = 'public' | 'admin' | 'card' | 'booking' | 'secretary';
 
 const detectRoute = (): AppRoute => {
   const raw = window.location.pathname.toLowerCase();
+  // Hidden preview at /new: only the public home and booking page exist there.
+  if (isPreviewPath(raw)) return /^\/new\/book(ing)?\/?$/.test(raw) ? 'booking' : 'public';
   // The English version lives under /en; strip that prefix before routing.
   const path = raw === '/en' || raw === '/en/' ? '/' : raw.startsWith('/en/') ? raw.slice(3) : raw;
   const hash = window.location.hash.toLowerCase();
@@ -88,6 +91,16 @@ export const AppContent: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    if (!isPreviewMode()) return;
+    const meta = document.createElement('meta');
+    meta.name = 'robots';
+    meta.content = 'noindex, nofollow';
+    document.head.appendChild(meta);
+    document.querySelectorAll('meta[name="robots"]').forEach((m) => { if (m !== meta) m.setAttribute('content', 'noindex, nofollow'); });
+    return () => { meta.remove(); };
+  }, []);
+
+  useEffect(() => {
     const handlePopState = () => {
       setRoute(detectRoute());
     };
@@ -109,13 +122,13 @@ export const AppContent: React.FC = () => {
   };
 
   const navigateToPublic = () => {
-    window.history.pushState(null, '', homePath);
+    window.history.pushState(null, '', isPreviewMode() ? PREVIEW_BASE : homePath);
     setRoute('public');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const navigateToBooking = () => {
-    window.history.pushState(null, '', '/booking');
+    window.history.pushState(null, '', isPreviewMode() ? PREVIEW_BASE + '/booking' : '/booking');
     setRoute('booking');
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
