@@ -25,6 +25,7 @@ import { NotificationPromptModal } from './components/layout/NotificationPromptM
 import type { SecretaryAccount } from './types';
 import { PREVIEW_BASE, isPreviewPath, isPreviewMode } from './lib/previewMode';
 import { Bell } from 'lucide-react';
+const PosterPopup = React.lazy(() => import('./components/home/PosterPopup'));
 
 type AppRoute = 'public' | 'admin' | 'card' | 'booking' | 'secretary';
 
@@ -213,6 +214,9 @@ export const AppContent: React.FC = () => {
 
       {/* Polite Initial Visitor Notification Activation Prompt */}
       <NotificationPromptModal />
+
+      {/* Hidden /new preview only: closable announcement poster */}
+      {isPreviewMode() && (<React.Suspense fallback={null}><PosterPopup /></React.Suspense>)}
 
     </div>
   );
