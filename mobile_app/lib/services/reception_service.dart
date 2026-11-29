@@ -21,10 +21,20 @@ class ReceptionService {
           await _client.rpc('clinic_reception_snapshot'),
         ),
       );
-  static Future<Map<String, dynamic>?> add(String requestId, String name) async {
+  static Future<Map<String, dynamic>?> add(
+    String requestId,
+    String name, {
+    int? age,
+    String? address,
+  }) async {
     final r = await _client.rpc(
       'add_clinic_walkin',
-      params: {'p_request_id': requestId, 'p_name': name.trim()},
+      params: {
+        'p_request_id': requestId,
+        'p_name': name.trim(),
+        'p_age': age,
+        'p_address': (address == null || address.trim().isEmpty) ? null : address.trim(),
+      },
     );
     final rows = r is List ? r : [r];
     if (rows.isEmpty || rows.first == null) return null;
@@ -36,5 +46,20 @@ class ReceptionService {
       'set_clinic_walkin_status',
       params: {'p_id': id, 'p_status': status},
     );
+  }
+
+  static Future<List<({String id, String label})>> addresses() async {
+    final r = await _client.rpc('list_clinic_addresses');
+    return (r as List)
+        .map((e) => (id: e['id'].toString(), label: e['label'].toString()))
+        .toList();
+  }
+
+  static Future<void> addAddress(String label) async {
+    await _client.rpc('add_clinic_address', params: {'p_label': label.trim()});
+  }
+
+  static Future<void> deleteAddress(String id) async {
+    await _client.rpc('delete_clinic_address', params: {'p_id': id});
   }
 }
