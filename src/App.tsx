@@ -26,6 +26,8 @@ import type { SecretaryAccount } from './types';
 import { PREVIEW_BASE, isPreviewPath, isPreviewMode } from './lib/previewMode';
 import { Bell } from 'lucide-react';
 const PosterPopup = React.lazy(() => import('./components/home/PosterPopup'));
+// Dec 3 holiday poster popup. Self-expires after Dec 3, 2026 (Cairo). To remove earlier, set SHOW_POSTER to false.
+const SHOW_POSTER = Date.now() < Date.parse('2026-12-04T00:00:00+02:00');
 
 type AppRoute = 'public' | 'admin' | 'card' | 'booking' | 'secretary';
 
@@ -215,8 +217,8 @@ export const AppContent: React.FC = () => {
       {/* Polite Initial Visitor Notification Activation Prompt */}
       <NotificationPromptModal />
 
-      {/* Hidden /new preview only: closable announcement poster */}
-      {isPreviewMode() && (<React.Suspense fallback={null}><PosterPopup /></React.Suspense>)}
+      {/* Closable announcement poster on the home page (/ and /new) */}
+      {SHOW_POSTER && (isPreviewMode() || window.location.pathname === '/') && (<React.Suspense fallback={null}><PosterPopup /></React.Suspense>)}
 
     </div>
   );
