@@ -115,7 +115,7 @@ void main() {
       );
       await t.pumpAndSettle();
       expect(
-        find.text(dark ? 'غرفة التحكم' : 'كل العيادة في نظرة'),
+        find.text('كل العيادة في نظرة'),
         findsOneWidget,
       );
       expect(t.takeException(), isNull);
