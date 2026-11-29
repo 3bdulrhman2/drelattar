@@ -63,6 +63,8 @@ export const EN_TEXT: Record<string, string> = {
   'خرائط Google': 'Google Maps',
 
   // Hero
+  'عيادة معتمدة من نقابة الأطباء – فرع كوبري واحد بحر البقر':
+    'Clinic certified by the Medical Syndicate – Kobri Wahid Bahr El-Baqar branch',
   'عيادة معتمدة – فرع كوبري واحد بحر البقر، الحسينية':
     'Accredited clinic – Kobri Wahid Bahr El-Baqar branch, Al-Husseiniya',
   'رعايتك الصحية': 'Your health care',
