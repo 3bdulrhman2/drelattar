@@ -26,6 +26,13 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateBooking }) => {
           {/* Text and Actions Column */}
           <div className="lg:col-span-7 space-y-6 text-right">
             
+            {/* Top Verified Badge */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-cyan-light/80 border border-brand-cyan/30 text-brand-royal text-xs sm:text-sm font-semibold">
+              <span className="w-2 h-2 rounded-full bg-brand-cyan animate-pulse" />
+              <ShieldCheck className="w-4 h-4 text-brand-medical" />
+              <span>{t('عيادة معتمدة من نقابة الأطباء – فرع كوبري واحد بحر البقر')}</span>
+            </div>
+
             {/* Main Headline */}
             <div className="space-y-3">
               <h1 className={`text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-black text-brand-dark tracking-tight text-balance pb-2 ${isEn ? '' : 'leading-[1.5] md:leading-[1.5]'}`}>
