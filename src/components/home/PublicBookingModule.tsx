@@ -1,3 +1,4 @@
+import { isPreviewMode } from '../../lib/previewMode';
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   Calendar,
@@ -200,7 +201,8 @@ export const PublicBookingModule: React.FC = () => {
     if(request.current?.fingerprint!==fingerprint)request.current={fingerprint,id:crypto.randomUUID()};
     setIsSubmitting(true);
     try {
-      const receipt=await addBookingAppointment(input,request.current.id);
+      // Preview copy (/new) never writes a real booking.
+      const receipt=isPreviewMode()?{id:'معاينة-فقط-لم-يُحفظ-حجز'}:await addBookingAppointment(input,request.current.id);
       setSubmittedBooking({id:receipt.id,patientName:input.patientName,patientPhone:input.patientPhone,
         date:selectedDate,time:selectedTime,service:'زيارة العيادة',bookingType});
       request.current=null;
