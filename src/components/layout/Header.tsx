@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Phone, Clock, MapPin, Menu, X, ArrowLeft, ShieldCheck, Stethoscope, Languages } from 'lucide-react';
 import { useSiteContent, useLang } from '../../i18n';
-import { isPreviewMode } from '../../lib/previewMode';
+import { isNewSite } from '../../lib/previewMode';
 
 interface HeaderProps {
   onNavigateAdmin?: () => void;
@@ -27,7 +27,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateAdmin }) => {
     { name: t('عن الدكتور'), href: '#about' },
     { name: t('الخدمات الطبية'), href: '#services' },
     { name: t('التجهيزات الطبية'), href: '#equipment' },
-    ...(isPreviewMode() ? [{ name: t('التغذية', 'Nutrition'), href: '#diet' }] : []),
+    ...(isNewSite() ? [{ name: t('التغذية', 'Nutrition'), href: '#diet' }] : []),
     { name: t('آراء المرضى'), href: '#reviews' },
     { name: t('الأسئلة الشائعة'), href: '#faq' },
     { name: t('موقع العيادة'), href: '#location' },
@@ -35,13 +35,14 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateAdmin }) => {
   ];
 
   // On the hidden /new copy the menu links work from the diet and review pages too.
-  const navHref = (href: string) => (isPreviewMode() ? '/new' + href : href);
+  const onHome = () => /^\/?$/.test(window.location.pathname);
+  const navHref = (href: string) => (isNewSite() && !onHome() ? '/' + href : href);
   const navClick = (href: string) => (e: React.MouseEvent) => {
-    if (!isPreviewMode()) return;
+    if (!isNewSite() || onHome()) return;
     e.preventDefault();
     const id = href.slice(1);
-    if (!/^\/new\/?$/.test(window.location.pathname)) {
-      window.history.pushState(null, '', '/new#' + id);
+    {
+      window.history.pushState(null, '', '/#' + id);
       window.dispatchEvent(new PopStateEvent('popstate'));
     }
     let n = 0;
@@ -126,7 +127,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateAdmin }) => {
             </a>
 
             {/* Desktop Navigation Links */}
-            <nav className={`${isPreviewMode() ? 'hidden xl:flex' : 'hidden lg:flex'} items-center gap-1 xl:gap-2`}>
+            <nav className={`${isNewSite() ? 'hidden xl:flex' : 'hidden lg:flex'} items-center gap-1 xl:gap-2`}>
               {navLinks.map((link) => (
                 <a
                   key={link.name}
@@ -140,7 +141,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateAdmin }) => {
             </nav>
 
             {/* Mobile Menu Button Only (Call button removed to prevent name wrapping) */}
-            <div className={`flex items-center gap-1 ${isPreviewMode() ? 'xl:hidden' : 'lg:hidden'}`}>
+            <div className={`flex items-center gap-1 ${isNewSite() ? 'xl:hidden' : 'lg:hidden'}`}>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -155,7 +156,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateAdmin }) => {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className={`${isPreviewMode() ? 'xl:hidden' : 'lg:hidden'} border-t border-brand-border bg-white px-4 pt-3 pb-6 shadow-xl animate-in slide-in-from-top duration-200`}>
+          <div className={`${isNewSite() ? 'xl:hidden' : 'lg:hidden'} border-t border-brand-border bg-white px-4 pt-3 pb-6 shadow-xl animate-in slide-in-from-top duration-200`}>
             <div className="flex flex-col gap-1 mb-4">
               {navLinks.map((link) => (
                 <a
