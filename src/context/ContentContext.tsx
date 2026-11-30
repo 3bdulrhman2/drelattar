@@ -35,6 +35,7 @@ interface ContentContextType {
   updateSocial: (social: Partial<SocialLinks>) => void;
   updateBookingSettings: (settings: Partial<FutureBookingSettings>, clinicUpdate?: Partial<ClinicInfo>) => void;
   updateVisibility: (visibility: Partial<WebsiteVisibilitySettings>) => void;
+  updatePresence: (presence: { mode: 'auto' | 'in' | 'out'; date: string }) => void;
   updateGoogleApiSettings: (apiKey: string, placeId: string) => void;
   updateSocialReviewImages: (images: SocialReviewImage[]) => void;
   addSocialReviewImage: (image: Omit<SocialReviewImage, 'id'>) => void;
@@ -219,6 +220,10 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ child
       bookingSettings: { ...prev.bookingSettings, ...bookingUpdate },
       clinic: clinicUpdate ? { ...prev.clinic, ...clinicUpdate } : prev.clinic,
     }), true);
+  };
+
+  const updatePresence = (presence: { mode: 'auto' | 'in' | 'out'; date: string }) => {
+    syncUpdatedState((prev) => ({ ...prev, presence }), true);
   };
 
   const updateVisibility = (visibilityUpdate: Partial<WebsiteVisibilitySettings>) => {
@@ -411,6 +416,7 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ child
         updateSocial,
         updateBookingSettings,
         updateVisibility,
+        updatePresence,
         updateGoogleApiSettings,
         updateSocialReviewImages,
         addSocialReviewImage,
