@@ -22,6 +22,7 @@ import { SecretaryLogin } from './components/secretary/SecretaryLogin';
 import { SecretaryDashboard } from './components/secretary/SecretaryDashboard';
 import { ClinicNoticeBanner } from './components/layout/ClinicNoticeBanner';
 import { NotificationPromptModal } from './components/layout/NotificationPromptModal';
+import { LegalPage } from './components/legal/LegalPage';
 import type { SecretaryAccount } from './types';
 import { PREVIEW_BASE, isPreviewPath, isPreviewMode } from './lib/previewMode';
 import { Bell } from 'lucide-react';
@@ -29,7 +30,7 @@ const PosterPopup = React.lazy(() => import('./components/home/PosterPopup'));
 // Dec 3 holiday poster popup. Self-expires after Dec 3, 2026 (Cairo). To remove earlier, set SHOW_POSTER to false.
 const SHOW_POSTER = Date.now() < Date.parse('2026-12-04T00:00:00+02:00');
 
-type AppRoute = 'public' | 'admin' | 'card' | 'booking' | 'secretary';
+type AppRoute = 'public' | 'admin' | 'card' | 'booking' | 'secretary' | 'privacy' | 'terms';
 
 const detectRoute = (): AppRoute => {
   const raw = window.location.pathname.toLowerCase();
@@ -38,6 +39,9 @@ const detectRoute = (): AppRoute => {
   // The English version lives under /en; strip that prefix before routing.
   const path = raw === '/en' || raw === '/en/' ? '/' : raw.startsWith('/en/') ? raw.slice(3) : raw;
   const hash = window.location.hash.toLowerCase();
+
+  if (/^\/privacy\/?$/.test(path)) return 'privacy';
+  if (/^\/terms\/?$/.test(path)) return 'terms';
 
   if (path.startsWith('/admin') || hash.includes('admin')) {
     return 'admin';
@@ -149,6 +153,10 @@ export const AppContent: React.FC = () => {
         onNavigateAdmin={navigateToAdmin}
       />
     );
+  }
+
+  if (route === 'privacy' || route === 'terms') {
+    return <LegalPage kind={route} />;
   }
 
   if (route === 'secretary') {
