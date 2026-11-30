@@ -66,7 +66,8 @@ class _AdminBookingsTabState extends State<AdminBookingsTab> {
               _query.isEmpty ||
               a.patientName.toLowerCase().contains(_query.toLowerCase()) ||
               a.patientPhone.contains(_query) ||
-              a.id.toLowerCase().contains(_query.toLowerCase());
+              a.id.toLowerCase().contains(_query.toLowerCase()) ||
+              (a.bookingNo?.toString() ?? '').contains(_query.trim());
           final matchDate = switch (_range) {
             'day' => a.appointmentDate == _date(_day),
             'upcoming' => a.appointmentDate.compareTo(today) >= 0,
