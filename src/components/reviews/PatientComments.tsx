@@ -92,7 +92,7 @@ export const ReviewPage: React.FC = () => (
     <header className="bg-gradient-to-l from-brand-royal-dark to-brand-royal text-white">
       <div className="max-w-2xl mx-auto px-4 py-5 flex items-center gap-4">
         <img src="/brand/clinic-logo.png" alt="شعار العيادة" className="w-14 h-14 rounded-full bg-white p-0.5 object-contain" />
-        <div className="leading-snug"><div className="font-extrabold text-lg">عيادة الدكتور <span className="text-yellow-300">محمد السيد العطار</span></div><div className="text-sm text-white/85">رأيك يهمنا</div></div>
+        <div className="leading-snug"><div className="font-extrabold text-lg"><span className="block">عيادة الدكتور</span><span className="block text-yellow-300 whitespace-nowrap">محمد السيد العطار</span></div><div className="text-sm text-white/85">رأيك يهمنا</div></div>
       </div>
     </header>
     <main className="max-w-2xl mx-auto px-4 py-8 space-y-6">
