@@ -27,7 +27,7 @@ import { DietSection, DietPage } from './components/diet/DietPlans';
 import { PatientCommentsSection, ReviewPage } from './components/reviews/PatientComments';
 import { DoctorPresence } from './components/layout/DoctorPresence';
 import type { SecretaryAccount } from './types';
-import { PREVIEW_BASE, isPreviewPath, isPreviewMode } from './lib/previewMode';
+import { PREVIEW_BASE, isPreviewPath, isPreviewMode, isNewSite } from './lib/previewMode';
 import { Bell } from 'lucide-react';
 const PosterPopup = React.lazy(() => import('./components/home/PosterPopup'));
 // Dec 3 holiday poster popup. Self-expires after Dec 3, 2026 (Cairo). To remove earlier, set SHOW_POSTER to false.
@@ -49,6 +49,8 @@ const detectRoute = (): AppRoute => {
 
   if (/^\/privacy\/?$/.test(path)) return 'privacy';
   if (/^\/terms\/?$/.test(path)) return 'terms';
+  if (/^\/diet(\/[a-z-]+)?\/?$/.test(raw)) return 'diet';
+  if (/^\/review\/?$/.test(raw)) return 'review';
 
   if (path.startsWith('/admin') || hash.includes('admin')) {
     return 'admin';
@@ -197,7 +199,7 @@ export const AppContent: React.FC = () => {
       <Header onNavigateAdmin={navigateToAdmin} />
 
       {/* Main Sections */}
-      {isPreviewMode() && <DoctorPresence />}
+      {isNewSite() && <DoctorPresence />}
       <main className="flex-1">
         {/* Hero Screen */}
         <Hero onNavigateBooking={navigateToBooking} />
@@ -215,13 +217,13 @@ export const AppContent: React.FC = () => {
         <Equipment />
 
         {/* Diet advice pages (doctor's sheets as web pages) */}
-        {isPreviewMode() && <DietSection />}
+        {isNewSite() && <DietSection />}
 
         {/* Patient Reviews & Google Attribution */}
         <Reviews />
 
         {/* Patient comments (shown only after admin approval) */}
-        {isPreviewMode() && <PatientCommentsSection />}
+        {isNewSite() && <PatientCommentsSection />}
 
         {/* 8 Authoritative FAQ Questions */}
         <FAQ />
