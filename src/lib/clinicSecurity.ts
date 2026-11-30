@@ -3,7 +3,7 @@ import type { AppContentState, BookingAppointment } from '../types';
 // This is a public document. Never add credentials, staff records or bookings here.
 export const PUBLIC_CONTENT_KEYS = [
   'doctor', 'clinic', 'services', 'equipment', 'faq', 'social', 'bookingSettings',
-  'visibility', 'googlePlacesApiKey', 'googlePlaceId', 'socialReviewImages', 'presence',
+  'visibility', 'googlePlacesApiKey', 'googlePlaceId', 'socialReviewImages',
 ] as const;
 export function publicContent(value: Partial<AppContentState>): Partial<AppContentState> {
   return Object.fromEntries(PUBLIC_CONTENT_KEYS.filter(k => value[k] !== undefined)
