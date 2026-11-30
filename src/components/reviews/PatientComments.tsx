@@ -1,4 +1,5 @@
 import { Header } from '../layout/Header';
+import { Footer } from '../layout/Footer';
 import { ClinicNoticeBanner } from '../layout/ClinicNoticeBanner';
 import React, { useEffect, useRef, useState } from 'react';
 import { MessageSquareText, Send, CheckCircle2, ArrowRight, User } from 'lucide-react';
@@ -98,5 +99,6 @@ export const ReviewPage: React.FC = () => (
       <CommentForm />
       <a href="/new#comments" onClick={(e) => { e.preventDefault(); window.history.pushState(null, '', '/new#comments'); window.dispatchEvent(new PopStateEvent('popstate')); let n = 0; const t = setInterval(() => { const el = document.getElementById('comments'); if (el) { el.scrollIntoView({ block: 'start' }); clearInterval(t); } else if (++n > 40) clearInterval(t); }, 50); }} className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-royal hover:underline"><ArrowRight className="w-4 h-4" /> موقع العيادة</a>
     </main>
+    <Footer />
   </div>
 );
