@@ -4,21 +4,14 @@
 const TEAM_ID = 'team_imJ5f1dVLN9duvFe9yROeCWz';
 const PROJECT_ID = 'prj_bO3yjD3GsSyuPJ6r9ELC3H6h0KGM';
 
-function cairoMidnight(daysBack) {
+function cairoDate(daysBack) {
   const fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' });
   const [y, m, d] = fmt.format(new Date()).split('-').map(Number);
-  const base = new Date(Date.UTC(y, m - 1, d - daysBack));
-  const day = base.toISOString().slice(0, 10);
-  for (const off of ['+02:00', '+03:00']) {
-    const t = new Date(`${day}T00:00:00${off}`);
-    const hour = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', hour12: false }).format(t);
-    if (fmt.format(t) === day && Number(hour) % 24 === 0) return t;
-  }
-  return new Date(`${day}T00:00:00+02:00`);
+  return new Date(Date.UTC(y, m - 1, d - daysBack)).toISOString().slice(0, 10);
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Cache-Control', 'private, max-age=60');
+  res.setHeader('Cache-Control', 'private, no-store');
   if (req.method !== 'GET') return res.status(405).json({ error: 'method' });
   try {
     const supaUrl = (process.env.VITE_SUPABASE_URL || '').trim();
@@ -42,31 +35,30 @@ export default async function handler(req, res) {
       return res.status(403).json({ error: 'forbidden' });
     }
 
-    const now = new Date();
-    const ranges = {
-      today: cairoMidnight(0),
-      week: cairoMidnight(6),
-      month: cairoMidnight(29),
-    };
-    const out = {};
-    for (const [key, since] of Object.entries(ranges)) {
-      const qs = new URLSearchParams({
-        teamId: TEAM_ID,
-        projectId: PROJECT_ID,
-        since: since.toISOString(),
-        until: now.toISOString(),
-      });
-      const r = await fetch(`https://api.vercel.com/v1/query/web-analytics/visits/count?${qs}`, {
-        headers: { Authorization: `Bearer ${vercelToken}` },
-      });
-      if (!r.ok) return res.status(502).json({ error: 'upstream', status: r.status });
-      const j = await r.json();
-      out[key] = {
-        visitors: Number(j?.data?.visitors) || 0,
-        pageviews: Number(j?.data?.pageviews) || 0,
-        since: j?.query?.since || null,
-      };
-    }
+    // One daily query for the last 30 days. Week and month are sums of daily unique visitors.
+    const qs = new URLSearchParams({
+      teamId: TEAM_ID,
+      projectId: PROJECT_ID,
+      since: cairoDate(29),
+      until: cairoDate(0),
+      by: 'day',
+    });
+    const r = await fetch(`https://api.vercel.com/v1/query/web-analytics/visits/aggregate?${qs}`, {
+      headers: { Authorization: `Bearer ${vercelToken}` },
+    });
+    if (!r.ok) return res.status(502).json({ error: 'upstream', status: r.status });
+    const j = await r.json();
+    const rows = (Array.isArray(j?.data) ? j.data : []).map((x) => ({
+      day: String(x.timestamp || '').slice(0, 10),
+      visitors: Number(x.visitors) || 0,
+      pageviews: Number(x.pageviews) || 0,
+    }));
+    const sum = (from) =>
+      rows.filter((x) => x.day >= from).reduce(
+        (a, x) => ({ visitors: a.visitors + x.visitors, pageviews: a.pageviews + x.pageviews }),
+        { visitors: 0, pageviews: 0 }
+      );
+    const out = { today: sum(cairoDate(0)), week: sum(cairoDate(6)), month: sum(cairoDate(29)) };
     return res.status(200).json(out);
   } catch {
     return res.status(500).json({ error: 'failed' });
