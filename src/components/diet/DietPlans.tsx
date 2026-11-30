@@ -2,6 +2,8 @@ import React, { useEffect } from 'react';
 import { ArrowRight, ArrowLeft, Phone, MapPin, Clock, CheckCircle2, XCircle, Scale, Lightbulb, AlertTriangle, Salad, Bone, Thermometer, Droplet, Heart, Leaf, Droplets, Shield, Wind, TrendingUp } from 'lucide-react';
 import { DIET_PLANS, DIET_NOTE } from '../../data/dietPlans';
 import { PREVIEW_BASE as B } from '../../lib/previewMode';
+import { Header } from '../layout/Header';
+import { ClinicNoticeBanner } from '../layout/ClinicNoticeBanner';
 import type { DietBlock, DietPlan, DietTone } from '../../data/dietPlans';
 
 const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -88,16 +90,8 @@ export const DietSection: React.FC = () => (
 
 const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <div className="min-h-screen bg-brand-bg" dir="rtl">
-    <header className="bg-gradient-to-l from-brand-royal-dark to-brand-royal text-white">
-      <div className="max-w-4xl mx-auto px-4 py-5 flex items-center gap-4">
-        <img src="/brand/clinic-logo.png" alt="شعار عيادة الدكتور محمد السيد العطار" className="w-14 h-14 rounded-full bg-white p-0.5 object-contain" />
-        <div className="leading-snug">
-          <div className="font-extrabold text-lg sm:text-xl"><span className="block">عيادة الدكتور</span><span className="block text-yellow-300 whitespace-nowrap">محمد السيد العطار</span></div>
-          <div className="text-xs sm:text-sm text-white/85">أخصائي الباطنة العامة والعناية المركزة والحالات الحرجة</div>
-          <div className="text-xs sm:text-sm text-white/85">نصائح غذائية للمريض</div>
-        </div>
-      </div>
-    </header>
+    <ClinicNoticeBanner />
+    <Header />
     <main className="max-w-4xl mx-auto px-4 py-8">
       <div className="mb-6 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 px-4 py-3 text-sm font-bold leading-relaxed" role="note" data-testid="diet-review-notice">هذه الصفحة قيد مراجعة الدكتور وغير منشورة رسمياً بعد. المحتوى الطبي ينتظر موافقته.</div>
       {children}</main>
