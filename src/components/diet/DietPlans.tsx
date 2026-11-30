@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { ArrowRight, ArrowLeft, Phone, MapPin, Clock, CheckCircle2, XCircle, Scale, Lightbulb, AlertTriangle, Salad, Bone, Thermometer, Droplet, Heart, Leaf, Droplets, Shield, Wind, TrendingUp } from 'lucide-react';
 import { DIET_PLANS, DIET_NOTE } from '../../data/dietPlans';
+import { PREVIEW_BASE as B } from '../../lib/previewMode';
 import type { DietBlock, DietPlan, DietTone } from '../../data/dietPlans';
 
 const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -17,7 +18,7 @@ const TONE: Record<DietTone, { box: string; head: string; dot: string; Icon: Rea
 
 const CLINIC_PHONE = '01060918977';
 const DOCTOR_PHONE = '01007347945';
-const ADDRESS = 'كوبري واحد بحر البقر، أمام موقف السيارات، مركز الحسينية، الشرقية';
+const ADDRESS = 'كوبري واحد بحر البقر - أمام موقف السيارات';
 
 const go = (path: string) => (e: React.MouseEvent) => {
   e.preventDefault();
@@ -60,7 +61,7 @@ export const DietSection: React.FC = () => (
         {DIET_PLANS.map((p) => {
           const Icon = ICONS[p.icon] || Salad;
           return (
-            <a key={p.slug} href={`/diet/${p.slug}`} onClick={go(`/diet/${p.slug}`)}
+            <a key={p.slug} href={`${B}/diet/${p.slug}`} onClick={go(`${B}/diet/${p.slug}`)}
               className="group flex flex-col items-center text-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-brand-cyan hover:shadow-lg transition p-4">
               <span className="w-12 h-12 rounded-xl bg-brand-royal text-white flex items-center justify-center group-hover:scale-105 transition"><Icon className="w-6 h-6" /></span>
               <span className="font-bold text-brand-royal-dark text-sm sm:text-[15px] leading-snug">{p.title.replace('نظام الأكل ', '')}</span>
@@ -68,7 +69,8 @@ export const DietSection: React.FC = () => (
           );
         })}
       </div>
-      <p className="text-center text-xs text-slate-500 mt-6">{DIET_NOTE}</p>
+      <p className="text-center text-xs font-bold text-amber-700 mt-6">قيد مراجعة الدكتور، غير منشورة رسمياً بعد.</p>
+      <p className="text-center text-xs text-slate-500 mt-2">{DIET_NOTE}</p>
     </div>
   </section>
 );
@@ -85,7 +87,9 @@ const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => (
         </div>
       </div>
     </header>
-    <main className="max-w-4xl mx-auto px-4 py-8">{children}</main>
+    <main className="max-w-4xl mx-auto px-4 py-8">
+      <div className="mb-6 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 px-4 py-3 text-sm font-bold leading-relaxed" role="note" data-testid="diet-review-notice">هذه الصفحة قيد مراجعة الدكتور وغير منشورة رسمياً بعد. المحتوى الطبي ينتظر موافقته.</div>
+      {children}</main>
     <footer className="bg-brand-royal-dark text-white mt-10">
       <div className="max-w-4xl mx-auto px-4 py-6 text-sm space-y-2">
         <div className="font-bold">د. محمد السيد العطار</div>
@@ -120,8 +124,8 @@ const PlanView: React.FC<{ plan: DietPlan }> = ({ plan }) => {
         <p><strong className="text-yellow-300">{plan.callout.label}</strong> {plan.callout.text}</p>
       </div>
       <div className="mt-6 flex flex-wrap gap-3">
-        <a href="/booking" className="px-5 py-2.5 rounded-xl bg-brand-royal text-white font-bold hover:bg-brand-royal-dark transition">احجز كشف أونلاين</a>
-        <a href={`/diet/${next.slug}`} onClick={go(`/diet/${next.slug}`)} className="px-5 py-2.5 rounded-xl bg-white border border-slate-200 font-bold text-brand-royal-dark hover:border-brand-cyan transition inline-flex items-center gap-2">{next.title.replace('نظام الأكل ', '')} <ArrowLeft className="w-4 h-4" /></a>
+        <a href={`${B}/booking`} className="px-5 py-2.5 rounded-xl bg-brand-royal text-white font-bold hover:bg-brand-royal-dark transition">احجز كشف أونلاين</a>
+        <a href={`${B}/diet/${next.slug}`} onClick={go(`${B}/diet/${next.slug}`)} className="px-5 py-2.5 rounded-xl bg-white border border-slate-200 font-bold text-brand-royal-dark hover:border-brand-cyan transition inline-flex items-center gap-2">{next.title.replace('نظام الأكل ', '')} <ArrowLeft className="w-4 h-4" /></a>
       </div>
     </>
   );
@@ -129,7 +133,7 @@ const PlanView: React.FC<{ plan: DietPlan }> = ({ plan }) => {
 
 /** /diet (all sheets) and /diet/<slug> (one sheet). */
 export const DietPage: React.FC = () => {
-  const m = window.location.pathname.toLowerCase().match(/^\/diet\/([a-z-]+)\/?$/);
+  const m = window.location.pathname.toLowerCase().match(/^\/new\/diet\/([a-z-]+)\/?$/);
   const plan = m ? DIET_PLANS.find((p) => p.slug === m[1]) : undefined;
   useEffect(() => {
     const prev = document.title;
@@ -138,7 +142,7 @@ export const DietPage: React.FC = () => {
   }, [plan]);
   return (
     <Shell>
-      <a href="/#diet" onClick={go('/')} className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-royal mb-5 hover:underline"><ArrowRight className="w-4 h-4" /> الرجوع لموقع العيادة</a>
+      <a href={`${B}/#diet`} onClick={go(B)} className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-royal mb-5 hover:underline"><ArrowRight className="w-4 h-4" /> الرجوع لموقع العيادة</a>
       {plan ? <PlanView plan={plan} /> : (
         <>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-brand-royal-dark mb-2">الأنظمة الغذائية</h1>
@@ -147,7 +151,7 @@ export const DietPage: React.FC = () => {
             {DIET_PLANS.map((p) => {
               const Icon = ICONS[p.icon] || Salad;
               return (
-                <a key={p.slug} href={`/diet/${p.slug}`} onClick={go(`/diet/${p.slug}`)} className="flex items-center gap-3 rounded-2xl bg-white border border-slate-200 hover:border-brand-cyan hover:shadow p-4 transition">
+                <a key={p.slug} href={`${B}/diet/${p.slug}`} onClick={go(`${B}/diet/${p.slug}`)} className="flex items-center gap-3 rounded-2xl bg-white border border-slate-200 hover:border-brand-cyan hover:shadow p-4 transition">
                   <span className="w-11 h-11 rounded-xl bg-brand-royal text-white flex items-center justify-center shrink-0"><Icon className="w-5 h-5" /></span>
                   <span className="font-bold text-brand-royal-dark">{p.title}</span>
                 </a>
