@@ -178,6 +178,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateAdmin }) => {
           </div>
 
           <div className="flex items-center gap-4">
+            <a href="/privacy" className="text-[11px] text-slate-400 hover:text-white underline">{t('سياسة الخصوصية')}</a>
+            <a href="/terms" className="text-[11px] text-slate-400 hover:text-white underline">{t('شروط الاستخدام')}</a>
             <button
               onClick={scrollToTop}
               className="p-2 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-colors flex items-center gap-1 text-[11px]"
