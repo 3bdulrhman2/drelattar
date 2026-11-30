@@ -52,5 +52,12 @@ export async function persistBooking(client: RpcClient | null, input: BookingInp
   }
   const receipt = Array.isArray(data) ? data[0] : data;
   if (!receipt?.booking_id || !receipt?.created_at) throw new Error('لم يصل تأكيد حفظ الطلب. أعد المحاولة بنفس البيانات.');
-  return { id: receipt.booking_id, createdAt: receipt.created_at, status: 'pending' };
+  // Show the short 6-digit booking number; fall back to the long id if the lookup fails.
+  let shownId: string = receipt.booking_id;
+  try {
+    const looked = await client.rpc('get_booking_no', { p_id: receipt.booking_id });
+    const n = Array.isArray(looked?.data) ? looked.data[0] : looked?.data;
+    if (typeof n === 'number' && n >= 100000 && n <= 999999) shownId = String(n);
+  } catch { /* keep the long id */ }
+  return { id: shownId, createdAt: receipt.created_at, status: 'pending' };
 }
