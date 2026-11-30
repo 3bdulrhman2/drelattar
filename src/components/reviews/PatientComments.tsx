@@ -92,13 +92,13 @@ export const ReviewPage: React.FC = () => (
     <header className="bg-gradient-to-l from-brand-royal-dark to-brand-royal text-white">
       <div className="max-w-2xl mx-auto px-4 py-5 flex items-center gap-4">
         <img src="/brand/clinic-logo.png" alt="شعار العيادة" className="w-14 h-14 rounded-full bg-white p-0.5 object-contain" />
-        <div className="leading-snug"><div className="font-extrabold text-lg"><span className="block">عيادة الدكتور</span><span className="block text-yellow-300 whitespace-nowrap">محمد السيد العطار</span></div><div className="text-sm text-white/85">رأيك يهمنا</div></div>
+        <div className="leading-snug"><div className="font-extrabold text-lg">عيادة الدكتور <span className="text-yellow-300">محمد السيد العطار</span></div><div className="text-sm text-white/85">رأيك يهمنا</div></div>
       </div>
     </header>
     <main className="max-w-2xl mx-auto px-4 py-8 space-y-6">
       <p className="text-slate-700 leading-relaxed">اكتب اسمك وتعليقك عن تجربتك مع العيادة. التعليق بيظهر على الموقع بعد ما الدكتور يراجعه.</p>
       <CommentForm />
-      <a href="/new" onClick={(e) => { e.preventDefault(); window.history.pushState(null, '', '/new'); window.dispatchEvent(new PopStateEvent('popstate')); }} className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-royal hover:underline"><ArrowRight className="w-4 h-4" /> موقع العيادة</a>
+      <a href="/new#comments" onClick={(e) => { e.preventDefault(); window.history.pushState(null, '', '/new#comments'); window.dispatchEvent(new PopStateEvent('popstate')); let n = 0; const t = setInterval(() => { const el = document.getElementById('comments'); if (el) { el.scrollIntoView({ block: 'start' }); clearInterval(t); } else if (++n > 40) clearInterval(t); }, 50); }} className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-royal hover:underline"><ArrowRight className="w-4 h-4" /> موقع العيادة</a>
     </main>
   </div>
 );
