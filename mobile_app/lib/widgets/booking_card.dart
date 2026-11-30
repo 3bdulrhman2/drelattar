@@ -202,7 +202,7 @@ class BookingCard extends StatelessWidget {
                   PopupMenuItem(
                     enabled: false,
                     child: Text(
-                      'رقم الحجز: ${appointment.id}',
+                      'رقم الحجز: ${appointment.bookingNo ?? appointment.id}',
                       style: const TextStyle(fontSize: 10),
                     ),
                   ),
