@@ -1,6 +1,7 @@
 import React from 'react';
 import { Phone, Clock, MapPin, ExternalLink, ShieldCheck, Heart, ArrowUp } from 'lucide-react';
 import { useSiteContent, useLang } from '../../i18n';
+import { isPreviewMode } from '../../lib/previewMode';
 
 interface FooterProps {
   onNavigateAdmin?: () => void;
@@ -10,6 +11,23 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateAdmin }) => {
   const { data } = useSiteContent();
   const { t } = useLang();
   const { clinic, doctor, social } = data;
+
+  // On the hidden /new copy the section links work from the diet and review pages too.
+  const navHref = (href: string) => (isPreviewMode() ? '/new' + href : href);
+  const navClick = (href: string) => (e: React.MouseEvent) => {
+    if (!isPreviewMode()) return;
+    e.preventDefault();
+    const id = href.slice(1);
+    if (!/^\/new\/?$/.test(window.location.pathname)) {
+      window.history.pushState(null, '', '/new#' + id);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    }
+    let n = 0;
+    const timer = setInterval(() => {
+      const el = document.getElementById(id);
+      if (el) { el.scrollIntoView({ block: 'start' }); clearInterval(timer); } else if (++n > 40) clearInterval(timer);
+    }, 50);
+  };
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -120,7 +138,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateAdmin }) => {
               {navLinks.map((link) => (
                 <li key={link.name}>
                   <a
-                    href={link.href}
+                    href={navHref(link.href)}
+                    onClick={navClick(link.href)}
                     className="hover:text-brand-cyan transition-colors block py-0.5"
                   >
                     {link.name}
