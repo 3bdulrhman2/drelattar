@@ -614,6 +614,11 @@ export const PublicBookingModule: React.FC = () => {
                 </span>
               </button>
             </div>
+            <p className="text-center text-xs text-slate-400">
+              {t('بتأكيد الحجز، أنت توافق على')}{' '}
+              <a href="/terms" target="_blank" rel="noopener" className="underline text-slate-400">{t('الشروط')}</a>{' '}{t('و')}{' '}
+              <a href="/privacy" target="_blank" rel="noopener" className="underline text-slate-400">{t('سياسة الخصوصية')}</a>
+            </p>
 
           </form>
         )}
