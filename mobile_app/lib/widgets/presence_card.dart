@@ -66,12 +66,14 @@ class _PresenceCardState extends State<PresenceCard> {
             children: [
               const Icon(Icons.medical_services_outlined, size: 18, color: AppColors.royal),
               const SizedBox(width: 8),
-              Text(
-                'الدكتور في العيادة (يظهر أعلى الموقع)',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: context.ink,
+              Expanded(
+                child: Text(
+                  'الدكتور في العيادة (يظهر أعلى الموقع)',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: context.ink,
+                  ),
                 ),
               ),
             ],
