@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Check, X, Trash2, RefreshCw } from 'lucide-react';
 import { fetchAllComments, setCommentStatus, deleteComment } from '../../../lib/patientComments';
 import type { PatientComment } from '../../../lib/patientComments';
+import { StarsDisplay } from '../../reviews/PatientComments';
 
 const LABEL = { pending: 'بانتظار الموافقة', approved: 'ظاهر على الموقع', rejected: 'مرفوض' } as const;
 const COLOR = { pending: 'bg-amber-100 text-amber-800', approved: 'bg-emerald-100 text-emerald-800', rejected: 'bg-slate-200 text-slate-600' } as const;
@@ -33,7 +34,7 @@ export const CommentsTab: React.FC = () => {
         {items.map((c) => (
           <li key={c.id} className="rounded-2xl border border-slate-200 bg-white p-4" data-testid="admin-comment">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <div className="font-bold text-brand-royal-dark">{c.author_name}</div>
+              <div className="font-bold text-brand-royal-dark flex items-center gap-2">{c.author_name} <StarsDisplay rating={c.rating} /></div>
               <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${COLOR[c.status]}`}>{LABEL[c.status]}</span>
             </div>
             <p className="text-slate-700 whitespace-pre-line break-words mb-3">{c.comment}</p>
