@@ -14,8 +14,15 @@
           if (u.indexOf('https://') !== 0 || k.length < 20) return;
           var h = { apikey: k, Authorization: 'Bearer ' + k };
           var e = (window.__early = {});
-          e.settings = fetch(u + '/rest/v1/clinic_settings?select=content&key=eq.main_settings', { headers: h })
-            .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+          // Light visitor copy (no inline review images); falls back to the full row if the function is missing.
+          e.settings = fetch(u + '/rest/v1/rpc/clinic_public_content', {
+            method: 'POST', headers: { apikey: k, Authorization: 'Bearer ' + k, 'Content-Type': 'application/json' }, body: '{}'
+          }).then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (c) {
+              if (c && typeof c === 'object') return [{ content: c }];
+              return fetch(u + '/rest/v1/clinic_settings?select=content&key=eq.main_settings', { headers: h })
+                .then(function (r) { return r.ok ? r.json() : null; });
+            }).catch(function () { return null; });
           e.date = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
           e.booked = fetch(u + '/rest/v1/rpc/get_booked_slots', {
             method: 'POST', headers: { apikey: k, Authorization: 'Bearer ' + k, 'Content-Type': 'application/json' },
