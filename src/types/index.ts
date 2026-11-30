@@ -170,6 +170,7 @@ export interface WebsiteVisibilitySettings {
   emergencyNoticeActive: boolean;
   emergencyNoticeText: string;
   maintenanceMode: boolean;
+  presence?: { mode: 'auto' | 'in' | 'out'; date: string };
 }
 
 export interface SocialReviewImage {
@@ -197,5 +198,4 @@ export interface AppContentState {
   socialReviewImages: SocialReviewImage[];
   secretaryAccounts?: SecretaryAccount[];
   deviceTokens?: DeviceTokenRecord[];
-  presence?: { mode: 'auto' | 'in' | 'out'; date: string };
 }
