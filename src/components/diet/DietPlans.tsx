@@ -83,7 +83,6 @@ export const DietSection: React.FC = () => (
           );
         })}
       </div>
-      <p className="text-center text-xs font-bold text-amber-700 mt-6">قيد مراجعة الدكتور، غير منشورة رسمياً بعد.</p>
       <p className="text-center text-xs text-slate-500 mt-2">{DIET_NOTE}</p>
     </div>
   </section>
@@ -94,7 +93,6 @@ const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => (
     <ClinicNoticeBanner />
     <Header />
     <main className="max-w-4xl mx-auto px-4 pt-8 pb-4">
-      <div className="mb-6 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 px-4 py-3 text-sm font-bold leading-relaxed" role="note" data-testid="diet-review-notice">هذه الصفحة قيد مراجعة الدكتور وغير منشورة رسمياً بعد. المحتوى الطبي ينتظر موافقته.</div>
       {children}</main>
     <Footer />
   </div>
@@ -128,7 +126,7 @@ const PlanView: React.FC<{ plan: DietPlan }> = ({ plan }) => {
 
 /** /diet (all sheets) and /diet/<slug> (one sheet). */
 export const DietPage: React.FC = () => {
-  const m = window.location.pathname.toLowerCase().match(/^\/new\/diet\/([a-z-]+)\/?$/);
+  const m = window.location.pathname.toLowerCase().match(/^\/diet\/([a-z-]+)\/?$/);
   const plan = m ? DIET_PLANS.find((p) => p.slug === m[1]) : undefined;
   useEffect(() => {
     const prev = document.title;
