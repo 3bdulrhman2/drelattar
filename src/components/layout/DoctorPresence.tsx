@@ -32,7 +32,7 @@ export const DoctorPresence: React.FC = () => {
   const { isEn } = useLang();
   const [now, setNow] = useState(() => new Date());
   useEffect(() => { const id = setInterval(() => setNow(new Date()), 60000); return () => clearInterval(id); }, []);
-  const st = computePresence(now, (data as any).presence, data.bookingSettings?.isClosedToday);
+  const st = computePresence(now, (data.visibility as any)?.presence, data.bookingSettings?.isClosedToday);
   return (
     <div className="flex justify-center px-4 pt-3 pb-1 bg-brand-bg" dir="rtl" data-testid="doctor-presence">
       <span className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold border ${st.inClinic ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200'}`}>
