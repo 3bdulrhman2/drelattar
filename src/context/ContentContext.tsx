@@ -223,7 +223,7 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ child
   };
 
   const updatePresence = (presence: { mode: 'auto' | 'in' | 'out'; date: string }) => {
-    syncUpdatedState((prev) => ({ ...prev, presence }), true);
+    syncUpdatedState((prev) => ({ ...prev, visibility: { ...prev.visibility, presence } }), true);
   };
 
   const updateVisibility = (visibilityUpdate: Partial<WebsiteVisibilitySettings>) => {
