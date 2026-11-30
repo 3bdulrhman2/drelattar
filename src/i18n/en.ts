@@ -515,33 +515,6 @@ const EN_FAQ: Record<string, { question: string; answer: string }> = {
   },
 };
 
-const EN_REVIEW_IMAGES: Record<string, { title: string; caption: string; date: string; patientName: string }> = {
-  'rev-img-1': {
-    title: 'WhatsApp conversation – acute shortness of breath, with diabetes and blood pressure medication adjusted',
-    caption: 'Quick response, accurate ultrasound and ECG diagnosis that saved the case',
-    date: '2 days ago',
-    patientName: 'Mr. Mahmoud Abdel Rahman',
-  },
-  'rev-img-2': {
-    title: 'Facebook recommendation – careful examination and medical honesty',
-    caption: 'A genuine thank-you for the clinic and its diagnostic equipment',
-    date: '2 weeks ago',
-    patientName: 'Eng. Ibrahim El-Sayed El-Shafei',
-  },
-  'rev-img-3': {
-    title: 'WhatsApp conversation – a fellow doctor on the accuracy of the internal medicine diagnosis',
-    caption: 'Pride in Al-Azhar-trained internal medicine and intensive care doctors',
-    date: 'Yesterday',
-    patientName: 'Dr. Tarek Abdel Moneim',
-  },
-  'rev-img-4': {
-    title: 'Instagram messages – treating chronic digestive and colon problems',
-    caption: 'Treatment organised, unnecessary medication stopped, clear improvement',
-    date: 'This week',
-    patientName: 'Umm Habiba (clinic patient)',
-  },
-};
-
 const translate = (value: string): string => EN_TEXT[value] ?? value;
 
 export const localizeContent = (data: AppContentState, lang: 'ar' | 'en'): AppContentState => {
@@ -588,16 +561,11 @@ export const localizeContent = (data: AppContentState, lang: 'ar' | 'en'): AppCo
       : { ...item, question: translate(item.question), answer: translate(item.answer) };
   });
 
-  const socialReviewImages: SocialReviewImage[] = data.socialReviewImages.map((image) => {
-    const en = EN_REVIEW_IMAGES[image.id];
-    return en
-      ? { ...image, title: en.title, caption: en.caption, date: en.date, patientName: en.patientName }
-      : {
-          ...image,
-          title: image.title ? translate(image.title) : image.title,
-          caption: image.caption ? translate(image.caption) : image.caption,
-        };
-  });
+  const socialReviewImages: SocialReviewImage[] = data.socialReviewImages.map((image) => ({
+    ...image,
+    title: image.title ? translate(image.title) : image.title,
+    caption: image.caption ? translate(image.caption) : image.caption,
+  }));
 
   return {
     ...data,
