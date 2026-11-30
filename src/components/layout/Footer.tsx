@@ -1,7 +1,7 @@
 import React from 'react';
 import { Phone, Clock, MapPin, ExternalLink, ShieldCheck, Heart, ArrowUp } from 'lucide-react';
 import { useSiteContent, useLang } from '../../i18n';
-import { isPreviewMode } from '../../lib/previewMode';
+import { isNewSite } from '../../lib/previewMode';
 
 interface FooterProps {
   onNavigateAdmin?: () => void;
@@ -13,13 +13,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateAdmin }) => {
   const { clinic, doctor, social } = data;
 
   // On the hidden /new copy the section links work from the diet and review pages too.
-  const navHref = (href: string) => (isPreviewMode() ? '/new' + href : href);
+  const onHome = () => /^\/?$/.test(window.location.pathname);
+  const navHref = (href: string) => (isNewSite() && !onHome() ? '/' + href : href);
   const navClick = (href: string) => (e: React.MouseEvent) => {
-    if (!isPreviewMode()) return;
+    if (!isNewSite() || onHome()) return;
     e.preventDefault();
     const id = href.slice(1);
-    if (!/^\/new\/?$/.test(window.location.pathname)) {
-      window.history.pushState(null, '', '/new#' + id);
+    {
+      window.history.pushState(null, '', '/#' + id);
       window.dispatchEvent(new PopStateEvent('popstate'));
     }
     let n = 0;
