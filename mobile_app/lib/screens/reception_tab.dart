@@ -147,6 +147,7 @@ class _ReceptionTabState extends State<ReceptionTab> {
     if (widget.previewAppointments != null) return;
     final controller = TextEditingController();
     final ageController = TextEditingController();
+    final phoneController = TextEditingController();
     final request = ReceptionService.requestId();
     List<({String id, String label})> saved = [];
     try {
@@ -154,7 +155,7 @@ class _ReceptionTabState extends State<ReceptionTab> {
     } catch (_) {}
     if (!mounted) return;
     String? address;
-    final result = await showDialog<({String name, int? age, String? address})>(
+    final result = await showDialog<({String name, int? age, String? address, String? phone})>(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setD) => AlertDialog(
@@ -167,6 +168,12 @@ class _ReceptionTabState extends State<ReceptionTab> {
                   controller: controller,
                   maxLength: 120,
                   decoration: const InputDecoration(labelText: 'اسم المريض'),
+                ),
+                TextField(
+                  controller: phoneController,
+                  keyboardType: TextInputType.phone,
+                  maxLength: 16,
+                  decoration: const InputDecoration(labelText: 'رقم التليفون (اختياري)'),
                 ),
                 TextField(
                   controller: ageController,
@@ -225,7 +232,15 @@ class _ReceptionTabState extends State<ReceptionTab> {
                 final ageText = ageController.text.trim();
                 final age = int.tryParse(ageText);
                 if (ageText.isNotEmpty && (age == null || age > 120)) return;
-                Navigator.pop(ctx, (name: v, age: age, address: address));
+                final phone = phoneController.text.replaceAll(RegExp(r'[\s-]'), '');
+                if (phone.isNotEmpty &&
+                    !RegExp(r'^(\+20|0020|0)?1[0125][0-9]{8}$').hasMatch(phone)) {
+                  ScaffoldMessenger.of(ctx).showSnackBar(
+                    const SnackBar(content: Text('رقم التليفون غير صحيح')),
+                  );
+                  return;
+                }
+                Navigator.pop(ctx, (name: v, age: age, address: address, phone: phone.isEmpty ? null : phone));
               },
               child: const Text('إضافة للانتظار'),
             ),
@@ -235,6 +250,7 @@ class _ReceptionTabState extends State<ReceptionTab> {
     );
     controller.dispose();
     ageController.dispose();
+    phoneController.dispose();
     final name = result?.name;
     if (name == null || !mounted) return;
     // Optimistic: the patient shows in the queue at once; the server save runs in the background.
@@ -253,7 +269,7 @@ class _ReceptionTabState extends State<ReceptionTab> {
       _pendingAdds[request] = temp;
       _mergePending();
     });
-    unawaited(_saveAdd(request, name, result!.age, result.address));
+    unawaited(_saveAdd(request, name, result!.age, result.address, result.phone));
   }
 
   Future<void> _manageAddresses(BuildContext context) async {
@@ -339,6 +355,7 @@ class _ReceptionTabState extends State<ReceptionTab> {
     String name,
     int? age,
     String? address,
+    String? phone,
   ) async {
     try {
       final saved = await ReceptionService.add(
@@ -346,6 +363,7 @@ class _ReceptionTabState extends State<ReceptionTab> {
         name,
         age: age,
         address: address,
+        phone: phone,
       );
       _pendingAdds.remove(request);
       await _load();
