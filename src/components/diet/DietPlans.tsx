@@ -114,7 +114,7 @@ const PlanView: React.FC<{ plan: DietPlan }> = ({ plan }) => {
       </div>
       <div className="mt-4 rounded-2xl bg-brand-royal-dark text-white p-5 flex gap-3 leading-relaxed">
         <AlertTriangle className="w-6 h-6 text-yellow-300 shrink-0 mt-0.5" />
-        <p><strong className="text-yellow-300">{plan.callout.label}</strong> {plan.callout.text}</p>
+        <div><strong className="block text-yellow-300 mb-1">{plan.callout.label}</strong><span>{plan.callout.text}</span></div>
       </div>
       <div className="mt-6 flex flex-wrap gap-3">
         <a href={`${B}/booking`} className="px-5 py-2.5 rounded-xl bg-brand-royal text-white font-bold hover:bg-brand-royal-dark transition">احجز كشف أونلاين</a>
