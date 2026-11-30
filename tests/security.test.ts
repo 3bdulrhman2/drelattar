@@ -27,7 +27,7 @@ test('database errors and missing receipts cannot produce success',async()=>{
 });
 test('RPC sends logistics only with the stable retry ID',async()=>{
  let sent:any;
- await persistBooking({rpc:async(name,args)=>{sent={name,args};return {data:[{booking_id:'id',created_at:'now'}],error:null};}}, {...input,notes:'do not send',service:'do not send'},'stable-id');
+ await persistBooking({rpc:async(name,args)=>{if(!sent)sent={name,args};return {data:[{booking_id:'id',created_at:'now'}],error:null};}}, {...input,notes:'do not send',service:'do not send'},'stable-id');
  assert.equal(sent.name,'book_appointment');assert.equal(sent.args.p_request_id,'stable-id');assert.equal(sent.args.p_patient_name,'Synthetic Test');
  assert.equal('notes' in sent.args,false);assert.equal('service' in sent.args,false);
 });
