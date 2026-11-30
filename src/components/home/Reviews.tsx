@@ -291,7 +291,9 @@ export const Reviews: React.FC = () => {
                         src={item.imageUrl}
                         alt={item.title || t('رأي مريض موثق')}
                         className="max-h-[500px] w-auto max-w-full rounded-xl sm:rounded-2xl object-contain shadow-xs group-hover:scale-[1.01] transition-transform duration-300"
-                        loading="eager"
+                        loading={index === currentIndex ? 'eager' : 'lazy'}
+                        decoding="async"
+                        fetchPriority={index === currentIndex ? 'high' : 'auto'}
                       />
 
                       {/* Hover Zoom Icon Overlay */}
