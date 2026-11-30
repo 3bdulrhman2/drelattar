@@ -1,5 +1,9 @@
 {
   "framework": "vite",
+  "redirects": [
+    { "source": "/new", "destination": "/", "permanent": false },
+    { "source": "/new/:path*", "destination": "/:path*", "permanent": false }
+  ],
   "rewrites": [
     {
       "source": "/en",
