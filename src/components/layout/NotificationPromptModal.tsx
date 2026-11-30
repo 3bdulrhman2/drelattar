@@ -144,6 +144,11 @@ export const NotificationPromptModal: React.FC = () => {
               </div>
             </div>
 
+            <p className="text-[11px] text-slate-400 leading-relaxed">
+              {t('بتفعيل الإشعارات توافق على استلام تنبيهات من العيادة، وتقدر توقفها في أي وقت. التفاصيل في')}{' '}
+              <a href="/privacy" target="_blank" rel="noopener" className="underline">{t('سياسة الخصوصية')}</a>
+            </p>
+
             <div className="flex items-center gap-2 pt-1">
               <button
                 onClick={handleEnable}
