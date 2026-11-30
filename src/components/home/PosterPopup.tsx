@@ -13,7 +13,7 @@ export default function PosterPopup() {
     try { seen = sessionStorage.getItem(SEEN_KEY) === '1'; } catch { /* storage blocked */ }
     const force = /[?&]poster=1/.test(window.location.search);
     if (seen && !force) return;
-    const t = window.setTimeout(() => setOpen(true), 500);
+    const t = window.setTimeout(() => setOpen(true), 30000);
     return () => window.clearTimeout(t);
   }, []);
 
