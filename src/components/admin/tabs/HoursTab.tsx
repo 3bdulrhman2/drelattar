@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Save, Check, Clock, Calendar, Sparkles } from 'lucide-react';
 import { useContent } from '../../../context/ContentContext';
+import { PresenceToggle } from '../PresenceToggle';
 
 export const HoursTab: React.FC = () => {
   const { isBackendSynced, isSaving } = useContent();
@@ -41,6 +42,8 @@ export const HoursTab: React.FC = () => {
   };
 
   return (
+    <>
+    <div className="max-w-2xl"><PresenceToggle /></div>
     <form onSubmit={handleSave} className="space-y-6 text-right max-w-2xl">
       <div className="flex items-center justify-between">
         <div>
@@ -159,5 +162,6 @@ export const HoursTab: React.FC = () => {
         </div>
       </div>
     </form>
+    </>
   );
 };
