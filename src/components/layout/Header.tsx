@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Phone, Clock, MapPin, Menu, X, ArrowLeft, ShieldCheck, Stethoscope, Languages } from 'lucide-react';
 import { useSiteContent, useLang } from '../../i18n';
+import { isPreviewMode } from '../../lib/previewMode';
 
 interface HeaderProps {
   onNavigateAdmin?: () => void;
@@ -26,11 +27,29 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateAdmin }) => {
     { name: t('عن الدكتور'), href: '#about' },
     { name: t('الخدمات الطبية'), href: '#services' },
     { name: t('التجهيزات الطبية'), href: '#equipment' },
+    ...(isPreviewMode() ? [{ name: t('التغذية', 'Nutrition'), href: '#diet' }] : []),
     { name: t('آراء المرضى'), href: '#reviews' },
     { name: t('الأسئلة الشائعة'), href: '#faq' },
     { name: t('موقع العيادة'), href: '#location' },
     { name: t('اتصل بنا'), href: '#contact' },
   ];
+
+  // On the hidden /new copy the menu links work from the diet and review pages too.
+  const navHref = (href: string) => (isPreviewMode() ? '/new' + href : href);
+  const navClick = (href: string) => (e: React.MouseEvent) => {
+    if (!isPreviewMode()) return;
+    e.preventDefault();
+    const id = href.slice(1);
+    if (!/^\/new\/?$/.test(window.location.pathname)) {
+      window.history.pushState(null, '', '/new#' + id);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    }
+    let n = 0;
+    const timer = setInterval(() => {
+      const el = document.getElementById(id);
+      if (el) { el.scrollIntoView({ block: 'start' }); clearInterval(timer); } else if (++n > 40) clearInterval(timer);
+    }, 50);
+  };
 
   return (
     <>
@@ -87,7 +106,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateAdmin }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             {/* Clinic Logo & Doctor Identity */}
-            <a href="#hero" className="flex items-center gap-2.5 sm:gap-3.5 group shrink-0">
+            <a href={navHref('#hero')} onClick={navClick('#hero')} className="flex items-center gap-2.5 sm:gap-3.5 group shrink-0">
               <div className="relative w-11 h-11 sm:w-14 sm:h-14 shrink-0 transition-transform duration-300 group-hover:scale-105">
                 <img
                   src="/brand/clinic-logo.png"
@@ -111,7 +130,8 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateAdmin }) => {
               {navLinks.map((link) => (
                 <a
                   key={link.name}
-                  href={link.href}
+                  href={navHref(link.href)}
+                  onClick={navClick(link.href)}
                   className="px-2.5 py-1.5 text-[13px] font-medium text-brand-dark hover:text-brand-royal hover:bg-brand-cyan-light/50 rounded-lg transition-all whitespace-nowrap"
                 >
                   {link.name}
@@ -140,8 +160,8 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateAdmin }) => {
               {navLinks.map((link) => (
                 <a
                   key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  href={navHref(link.href)}
+                  onClick={(e) => { setMobileMenuOpen(false); navClick(link.href)(e); }}
                   className="px-4 py-2.5 text-sm font-medium text-brand-dark hover:bg-brand-bg rounded-lg flex items-center justify-between"
                 >
                   <span>{link.name}</span>
