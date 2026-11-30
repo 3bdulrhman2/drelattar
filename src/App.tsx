@@ -23,6 +23,9 @@ import { SecretaryDashboard } from './components/secretary/SecretaryDashboard';
 import { ClinicNoticeBanner } from './components/layout/ClinicNoticeBanner';
 import { NotificationPromptModal } from './components/layout/NotificationPromptModal';
 import { LegalPage } from './components/legal/LegalPage';
+import { DietSection, DietPage } from './components/diet/DietPlans';
+import { PatientCommentsSection, ReviewPage } from './components/reviews/PatientComments';
+import { DoctorPresence } from './components/layout/DoctorPresence';
 import type { SecretaryAccount } from './types';
 import { PREVIEW_BASE, isPreviewPath, isPreviewMode } from './lib/previewMode';
 import { Bell } from 'lucide-react';
@@ -30,12 +33,16 @@ const PosterPopup = React.lazy(() => import('./components/home/PosterPopup'));
 // Dec 3 holiday poster popup. Self-expires after Dec 3, 2026 (Cairo). To remove earlier, set SHOW_POSTER to false.
 const SHOW_POSTER = Date.now() < Date.parse('2026-12-04T00:00:00+02:00');
 
-type AppRoute = 'public' | 'admin' | 'card' | 'booking' | 'secretary' | 'privacy' | 'terms';
+type AppRoute = 'public' | 'admin' | 'card' | 'booking' | 'secretary' | 'privacy' | 'terms' | 'diet' | 'review';
 
 const detectRoute = (): AppRoute => {
   const raw = window.location.pathname.toLowerCase();
   // Hidden preview at /new: only the public home and booking page exist there.
-  if (isPreviewPath(raw)) return /^\/new\/book(ing)?\/?$/.test(raw) ? 'booking' : 'public';
+  if (isPreviewPath(raw)) {
+    if (/^\/new\/diet(\/[a-z-]+)?\/?$/.test(raw)) return 'diet';
+    if (/^\/new\/review\/?$/.test(raw)) return 'review';
+    return /^\/new\/book(ing)?\/?$/.test(raw) ? 'booking' : 'public';
+  }
   // The English version lives under /en; strip that prefix before routing.
   const path = raw === '/en' || raw === '/en/' ? '/' : raw.startsWith('/en/') ? raw.slice(3) : raw;
   const hash = window.location.hash.toLowerCase();
@@ -155,6 +162,9 @@ export const AppContent: React.FC = () => {
     );
   }
 
+  if (route === 'diet') return <DietPage />;
+  if (route === 'review') return <ReviewPage />;
+
   if (route === 'privacy' || route === 'terms') {
     return <LegalPage kind={route} />;
   }
@@ -187,6 +197,7 @@ export const AppContent: React.FC = () => {
       <Header onNavigateAdmin={navigateToAdmin} />
 
       {/* Main Sections */}
+      {isPreviewMode() && <DoctorPresence />}
       <main className="flex-1">
         {/* Hero Screen */}
         <Hero onNavigateBooking={navigateToBooking} />
@@ -203,8 +214,14 @@ export const AppContent: React.FC = () => {
         {/* 4 Diagnostic Medical Equipment (NO vacuum device) */}
         <Equipment />
 
+        {/* Diet advice pages (doctor's sheets as web pages) */}
+        {isPreviewMode() && <DietSection />}
+
         {/* Patient Reviews & Google Attribution */}
         <Reviews />
+
+        {/* Patient comments (shown only after admin approval) */}
+        {isPreviewMode() && <PatientCommentsSection />}
 
         {/* 8 Authoritative FAQ Questions */}
         <FAQ />
