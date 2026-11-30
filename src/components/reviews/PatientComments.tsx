@@ -128,7 +128,7 @@ export const ReviewPage: React.FC = () => (
     <main className="max-w-2xl mx-auto px-4 py-8 space-y-6">
       <p className="text-slate-700 leading-relaxed">اكتب اسمك وتعليقك عن تجربتك مع العيادة. التعليق بيظهر على الموقع بعد ما الدكتور يراجعه.</p>
       <CommentForm />
-      <a href="/new#comments" onClick={(e) => { e.preventDefault(); window.history.pushState(null, '', '/new#comments'); window.dispatchEvent(new PopStateEvent('popstate')); let n = 0; const t = setInterval(() => { const el = document.getElementById('comments'); if (el) { el.scrollIntoView({ block: 'start' }); clearInterval(t); } else if (++n > 40) clearInterval(t); }, 50); }} className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-royal hover:underline"><ArrowRight className="w-4 h-4" /> موقع العيادة</a>
+      <a href="/#comments" onClick={(e) => { e.preventDefault(); window.history.pushState(null, '', '/#comments'); window.dispatchEvent(new PopStateEvent('popstate')); let n = 0; const t = setInterval(() => { const el = document.getElementById('comments'); if (el) { el.scrollIntoView({ block: 'start' }); clearInterval(t); } else if (++n > 40) clearInterval(t); }, 50); }} className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-royal hover:underline"><ArrowRight className="w-4 h-4" /> موقع العيادة</a>
     </main>
     <Footer />
   </div>
