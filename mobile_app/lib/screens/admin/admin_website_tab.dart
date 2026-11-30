@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../models/social_review.dart';
+import '../../widgets/patient_comments_card.dart';
 import '../../services/supabase_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/clinic_time.dart';
@@ -1645,6 +1646,8 @@ class _AdminWebsiteTabState extends State<AdminWebsiteTab> {
                 ],
               ),
             ),
+            SizedBox(height: 16),
+            const PatientCommentsCard(),
             ],
             SizedBox(height: 24),
           ],
