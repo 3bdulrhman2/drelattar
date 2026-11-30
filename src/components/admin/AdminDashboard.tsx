@@ -21,7 +21,8 @@ import {
   Check,
   LoaderCircle,
   CircleAlert,
-  Megaphone
+  Megaphone,
+  MessageSquareText
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useContent } from '../../context/ContentContext';
@@ -40,6 +41,7 @@ import { FutureBookingTab } from './tabs/FutureBookingTab';
 import { SiteVisibilityTab } from './tabs/SiteVisibilityTab';
 import { HolidaysManagementTab } from './tabs/HolidaysManagementTab';
 import { SecretaryAccountsTab } from './tabs/SecretaryAccountsTab';
+import { CommentsTab } from './tabs/CommentsTab';
 import { CalendarOff, Users } from 'lucide-react';
 
 interface AdminDashboardProps {
@@ -95,6 +97,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) 
     { id: 'holidays', label: '10. الإجازات وتنظيم المواعيد', icon: CalendarOff },
     { id: 'secretaries', label: '11. مشرفي الحجوزات (السكرتارية)', icon: Users },
     { id: 'visibility', label: '12. الرؤية والإعدادات', icon: Sliders },
+    { id: 'comments', label: '13. تعليقات المرضى', icon: MessageSquareText },
   ];
 
   const renderActiveTab = () => {
@@ -122,6 +125,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) 
         return <HolidaysManagementTab />;
       case 'secretaries':
         return <SecretaryAccountsTab />;
+      case 'comments':
+        return <CommentsTab />;
       case 'visibility':
         return <SiteVisibilityTab />;
       default:
