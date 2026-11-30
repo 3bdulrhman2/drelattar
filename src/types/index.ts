@@ -170,6 +170,7 @@ export interface WebsiteVisibilitySettings {
   emergencyNoticeActive: boolean;
   emergencyNoticeText: string;
   maintenanceMode: boolean;
+  presence?: { mode: 'auto' | 'in' | 'out'; date: string };
 }
 
 export interface SocialReviewImage {
