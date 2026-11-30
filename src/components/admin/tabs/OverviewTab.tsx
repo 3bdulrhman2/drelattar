@@ -9,6 +9,7 @@ import {
   ImageIcon,
 } from 'lucide-react';
 import { useContent } from '../../../context/ContentContext';
+import { VisitorsCard } from '../VisitorsCard';
 
 interface OverviewTabProps {
   onSelectTab: (tabId: string) => void;
@@ -112,6 +113,9 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({ onSelectTab }) => {
         </div>
 
       </div>
+
+      {/* Visitor counts (staff only, from Vercel Web Analytics) */}
+      <VisitorsCard />
 
       {/* Clinic & Doctor Snapshot Card */}
       <div className="bg-slate-800/80 p-6 rounded-3xl border border-slate-700/60 space-y-4">
