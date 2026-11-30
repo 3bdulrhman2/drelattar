@@ -23,8 +23,8 @@ export const CommentsTab: React.FC = () => {
     <div className="space-y-5" dir="rtl">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-extrabold text-brand-royal-dark">تعليقات المرضى</h2>
-          <p className="text-sm text-slate-600">لا يظهر أي تعليق للزوار إلا بعد موافقتك. بانتظار الموافقة: <strong>{pending}</strong></p>
+          <h2 className="text-xl font-extrabold text-white">تعليقات المرضى</h2>
+          <p className="text-sm text-slate-300">لا يظهر أي تعليق للزوار إلا بعد موافقتك. بانتظار الموافقة: <strong>{pending}</strong></p>
         </div>
         <button onClick={() => void load()} className="p-2 rounded-lg border border-slate-200 hover:bg-slate-50" aria-label="تحديث"><RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} /></button>
       </div>
