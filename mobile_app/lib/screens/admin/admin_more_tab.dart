@@ -1,3 +1,4 @@
+import '../../widgets/presence_card.dart';
 import 'package:flutter/material.dart';
 
 import '../../models/secretary_account.dart';
@@ -700,6 +701,9 @@ class _AdminMoreTabState extends State<AdminMoreTab> {
             ),
             SizedBox(height: 20),
 
+            PresenceCard(),
+            SizedBox(height: 20),
+
             // Notification Testing Card
             Container(
               padding: EdgeInsets.all(16),
@@ -739,7 +743,7 @@ class _AdminMoreTabState extends State<AdminMoreTab> {
                         size: 18,
                         color: AppColors.royal,
                       ),
-                      label: Text('إعدادات إشعارات الفريق'),
+                      label: Text('إعدادات إشعارات الموقع'),
                     ),
                   ),
                 ],
@@ -768,7 +772,7 @@ class _AdminMoreTabState extends State<AdminMoreTab> {
                         ),
                       ),
                       Text(
-                        '1.5.0 (Native Edition)',
+                        '1.6.0 (Native Edition)',
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
