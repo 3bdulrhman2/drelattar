@@ -23,6 +23,9 @@ import { SecretaryDashboard } from './components/secretary/SecretaryDashboard';
 import { ClinicNoticeBanner } from './components/layout/ClinicNoticeBanner';
 import { NotificationPromptModal } from './components/layout/NotificationPromptModal';
 import { LegalPage } from './components/legal/LegalPage';
+import { DietSection, DietPage } from './components/diet/DietPlans';
+import { PatientCommentsSection, ReviewPage } from './components/reviews/PatientComments';
+import { DoctorPresence } from './components/layout/DoctorPresence';
 import type { SecretaryAccount } from './types';
 import { PREVIEW_BASE, isPreviewPath, isPreviewMode } from './lib/previewMode';
 import { Bell } from 'lucide-react';
@@ -30,7 +33,7 @@ const PosterPopup = React.lazy(() => import('./components/home/PosterPopup'));
 // Dec 3 holiday poster popup. Self-expires after Dec 3, 2026 (Cairo). To remove earlier, set SHOW_POSTER to false.
 const SHOW_POSTER = Date.now() < Date.parse('2026-12-04T00:00:00+02:00');
 
-type AppRoute = 'public' | 'admin' | 'card' | 'booking' | 'secretary' | 'privacy' | 'terms';
+type AppRoute = 'public' | 'admin' | 'card' | 'booking' | 'secretary' | 'privacy' | 'terms' | 'diet' | 'review';
 
 const detectRoute = (): AppRoute => {
   const raw = window.location.pathname.toLowerCase();
@@ -42,6 +45,8 @@ const detectRoute = (): AppRoute => {
 
   if (/^\/privacy\/?$/.test(path)) return 'privacy';
   if (/^\/terms\/?$/.test(path)) return 'terms';
+  if (/^\/diet(\/[a-z-]+)?\/?$/.test(path)) return 'diet';
+  if (/^\/review\/?$/.test(path)) return 'review';
 
   if (path.startsWith('/admin') || hash.includes('admin')) {
     return 'admin';
@@ -155,6 +160,9 @@ export const AppContent: React.FC = () => {
     );
   }
 
+  if (route === 'diet') return <DietPage />;
+  if (route === 'review') return <ReviewPage />;
+
   if (route === 'privacy' || route === 'terms') {
     return <LegalPage kind={route} />;
   }
@@ -187,6 +195,7 @@ export const AppContent: React.FC = () => {
       <Header onNavigateAdmin={navigateToAdmin} />
 
       {/* Main Sections */}
+      <DoctorPresence />
       <main className="flex-1">
         {/* Hero Screen */}
         <Hero onNavigateBooking={navigateToBooking} />
@@ -203,8 +212,14 @@ export const AppContent: React.FC = () => {
         {/* 4 Diagnostic Medical Equipment (NO vacuum device) */}
         <Equipment />
 
+        {/* Diet advice pages (doctor's sheets as web pages) */}
+        <DietSection />
+
         {/* Patient Reviews & Google Attribution */}
         <Reviews />
+
+        {/* Patient comments (shown only after admin approval) */}
+        <PatientCommentsSection />
 
         {/* 8 Authoritative FAQ Questions */}
         <FAQ />
