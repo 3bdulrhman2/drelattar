@@ -126,7 +126,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateAdmin }) => {
             </a>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+            <nav className={`${isPreviewMode() ? 'hidden xl:flex' : 'hidden lg:flex'} items-center gap-1 xl:gap-2`}>
               {navLinks.map((link) => (
                 <a
                   key={link.name}
@@ -140,7 +140,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateAdmin }) => {
             </nav>
 
             {/* Mobile Menu Button Only (Call button removed to prevent name wrapping) */}
-            <div className="flex items-center gap-1 lg:hidden">
+            <div className={`flex items-center gap-1 ${isPreviewMode() ? 'xl:hidden' : 'lg:hidden'}`}>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -155,7 +155,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateAdmin }) => {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-brand-border bg-white px-4 pt-3 pb-6 shadow-xl animate-in slide-in-from-top duration-200">
+          <div className={`${isPreviewMode() ? 'xl:hidden' : 'lg:hidden'} border-t border-brand-border bg-white px-4 pt-3 pb-6 shadow-xl animate-in slide-in-from-top duration-200`}>
             <div className="flex flex-col gap-1 mb-4">
               {navLinks.map((link) => (
                 <a
