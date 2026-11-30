@@ -3,6 +3,7 @@ import { ArrowRight, ArrowLeft, Phone, MapPin, Clock, CheckCircle2, XCircle, Sca
 import { DIET_PLANS, DIET_NOTE } from '../../data/dietPlans';
 import { PREVIEW_BASE as B } from '../../lib/previewMode';
 import { Header } from '../layout/Header';
+import { Footer } from '../layout/Footer';
 import { ClinicNoticeBanner } from '../layout/ClinicNoticeBanner';
 import type { DietBlock, DietPlan, DietTone } from '../../data/dietPlans';
 
@@ -95,18 +96,7 @@ const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => (
     <main className="max-w-4xl mx-auto px-4 pt-8 pb-4">
       <div className="mb-6 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 px-4 py-3 text-sm font-bold leading-relaxed" role="note" data-testid="diet-review-notice">هذه الصفحة قيد مراجعة الدكتور وغير منشورة رسمياً بعد. المحتوى الطبي ينتظر موافقته.</div>
       {children}</main>
-    <footer className="bg-brand-royal-dark text-white mt-2">
-      <div className="max-w-4xl mx-auto px-4 py-6 text-sm space-y-2">
-        <div className="font-bold">د. محمد السيد العطار</div>
-        <div className="flex flex-wrap gap-x-6 gap-y-1 text-white/90">
-          <a href={`tel:${CLINIC_PHONE}`} className="flex items-center gap-1.5" dir="ltr"><Phone className="w-4 h-4" /> {CLINIC_PHONE} <span dir="rtl">(العيادة / الحجز)</span></a>
-          <a href={`tel:${DOCTOR_PHONE}`} className="flex items-center gap-1.5" dir="ltr"><Phone className="w-4 h-4" /> {DOCTOR_PHONE} <span dir="rtl">(الدكتور)</span></a>
-        </div>
-        <div className="flex items-start gap-1.5 text-white/85"><MapPin className="w-4 h-4 mt-0.5 shrink-0" />العنوان: {ADDRESS}</div>
-        <div className="flex items-start gap-1.5 text-white/85"><Clock className="w-4 h-4 mt-0.5 shrink-0" />المواعيد: من السبت إلى الخميس 1 ظهراً حتى 9 مساءً، والجمعة 4 عصراً حتى 10 مساءً | الحجز أونلاين: elattar.site</div>
-        <p className="text-xs text-white/70 pt-2 border-t border-white/10">{DIET_NOTE}</p>
-      </div>
-    </footer>
+    <Footer />
   </div>
 );
 
