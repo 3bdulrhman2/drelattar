@@ -26,6 +26,7 @@ class ReceptionService {
     String name, {
     int? age,
     String? address,
+    String? phone,
   }) async {
     final r = await _client.rpc(
       'add_clinic_walkin',
@@ -33,6 +34,7 @@ class ReceptionService {
         'p_request_id': requestId,
         'p_name': name.trim(),
         'p_age': age,
+        'p_phone': (phone == null || phone.trim().isEmpty) ? null : phone.trim(),
         'p_address': (address == null || address.trim().isEmpty) ? null : address.trim(),
       },
     );
