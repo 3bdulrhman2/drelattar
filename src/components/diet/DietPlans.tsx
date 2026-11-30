@@ -27,6 +27,17 @@ const go = (path: string) => (e: React.MouseEvent) => {
   window.scrollTo({ top: 0, behavior: 'instant' });
 };
 
+const goSection = (id: string) => (e: React.MouseEvent) => {
+  e.preventDefault();
+  window.history.pushState(null, '', `${B}/#${id}`);
+  window.dispatchEvent(new PopStateEvent('popstate'));
+  let n = 0;
+  const t = setInterval(() => {
+    const el = document.getElementById(id);
+    if (el) { el.scrollIntoView({ block: 'start' }); clearInterval(t); } else if (++n > 40) clearInterval(t);
+  }, 50);
+};
+
 const Block: React.FC<{ block: DietBlock }> = ({ block }) => {
   const s = TONE[block.tone];
   return (
@@ -81,7 +92,7 @@ const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => (
       <div className="max-w-4xl mx-auto px-4 py-5 flex items-center gap-4">
         <img src="/brand/clinic-logo.png" alt="شعار عيادة الدكتور محمد السيد العطار" className="w-14 h-14 rounded-full bg-white p-0.5 object-contain" />
         <div className="leading-snug">
-          <div className="font-extrabold text-lg sm:text-xl"><span className="block">عيادة الدكتور</span><span className="block text-yellow-300 whitespace-nowrap">محمد السيد العطار</span></div>
+          <div className="font-extrabold text-lg sm:text-xl">عيادة الدكتور <span className="text-yellow-300">محمد السيد العطار</span></div>
           <div className="text-xs sm:text-sm text-white/85">أخصائي الباطنة العامة والعناية المركزة والحالات الحرجة</div>
           <div className="text-xs sm:text-sm text-white/85">نصائح غذائية للمريض</div>
         </div>
@@ -142,7 +153,7 @@ export const DietPage: React.FC = () => {
   }, [plan]);
   return (
     <Shell>
-      <a href={`${B}/#diet`} onClick={go(B)} className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-royal mb-5 hover:underline"><ArrowRight className="w-4 h-4" /> الرجوع لموقع العيادة</a>
+      <a href={`${B}/#diet`} onClick={goSection('diet')} className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-royal mb-5 hover:underline"><ArrowRight className="w-4 h-4" /> الرجوع لموقع العيادة</a>
       {plan ? <PlanView plan={plan} /> : (
         <>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-brand-royal-dark mb-2">الأنظمة الغذائية</h1>
