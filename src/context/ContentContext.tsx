@@ -107,11 +107,22 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ child
     const loadPublic = async () => {
       if (!supabase) {setIsBackendSynced(false);return;}
       const revision = contentRevision.current;
-      const {data: row,error} = await supabase.from('clinic_settings').select('content')
-        .eq('key','main_settings').maybeSingle();
+      // Visitors read a light copy (review images become cacheable image URLs).
+      // Signed-in staff keep reading the full row so saving never rewrites images.
+      let row: {content?: unknown} | null = null;
+      let error: unknown = null;
+      if (!user) {
+        const light = await supabase.rpc('clinic_public_content');
+        if (!light.error && light.data && typeof light.data === 'object') row = {content: light.data};
+      }
+      if (!row) {
+        const full = await supabase.from('clinic_settings').select('content')
+          .eq('key','main_settings').maybeSingle();
+        row = full.data; error = full.error;
+      }
       if (!active || version !== staffVersion.current || contentDirty.current || revision !== contentRevision.current) return;
       if (error || !row) {setIsBackendSynced(false);return;}
-      const safe = publicContent(row.content || {});
+      const safe = publicContent((row.content || {}) as Parameters<typeof publicContent>[0]);
       setData(prev=>({...cleanInitial(),...safe,
         doctor:{...initialClinicData.doctor,...safe.doctor},clinic:{...initialClinicData.clinic,...safe.clinic},
         social:{...initialClinicData.social,...safe.social},visibility:{...initialClinicData.visibility,...safe.visibility},
