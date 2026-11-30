@@ -92,7 +92,7 @@ const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => (
       <div className="max-w-4xl mx-auto px-4 py-5 flex items-center gap-4">
         <img src="/brand/clinic-logo.png" alt="شعار عيادة الدكتور محمد السيد العطار" className="w-14 h-14 rounded-full bg-white p-0.5 object-contain" />
         <div className="leading-snug">
-          <div className="font-extrabold text-lg sm:text-xl">عيادة الدكتور <span className="text-yellow-300">محمد السيد العطار</span></div>
+          <div className="font-extrabold text-lg sm:text-xl"><span className="block">عيادة الدكتور</span><span className="block text-yellow-300 whitespace-nowrap">محمد السيد العطار</span></div>
           <div className="text-xs sm:text-sm text-white/85">أخصائي الباطنة العامة والعناية المركزة والحالات الحرجة</div>
           <div className="text-xs sm:text-sm text-white/85">نصائح غذائية للمريض</div>
         </div>
