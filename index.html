@@ -25,6 +25,16 @@
       })();
     </script>
 
+    <!-- Vercel Web Analytics: anonymous visitor counts, no cookies. Skips /admin and /new. -->
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      window.va('beforeSend', function (ev) {
+        try { if (/^\/(admin|new)(\/|$)/i.test(new URL(ev.url).pathname) || /admin/i.test(new URL(ev.url).hash)) return null; } catch (x) {}
+        return ev;
+      });
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+
     <!-- Primary Meta Tags -->
     <title>الدكتور محمد السيد العطار | أخصائي الباطنة العامة والعناية المركزة</title>
     <meta name="title" content="الدكتور محمد السيد العطار | أخصائي الباطنة العامة والعناية المركزة" />
