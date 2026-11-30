@@ -1,3 +1,5 @@
+import { Header } from '../layout/Header';
+import { ClinicNoticeBanner } from '../layout/ClinicNoticeBanner';
 import React, { useEffect, useRef, useState } from 'react';
 import { MessageSquareText, Send, CheckCircle2, ArrowRight, User } from 'lucide-react';
 import { fetchApprovedComments, submitComment } from '../../lib/patientComments';
@@ -89,12 +91,8 @@ export const PatientCommentsSection: React.FC = () => (
 /** Standalone shareable page at /review. */
 export const ReviewPage: React.FC = () => (
   <div className="min-h-screen bg-brand-bg" dir="rtl">
-    <header className="bg-gradient-to-l from-brand-royal-dark to-brand-royal text-white">
-      <div className="max-w-2xl mx-auto px-4 py-5 flex items-center gap-4">
-        <img src="/brand/clinic-logo.png" alt="شعار العيادة" className="w-14 h-14 rounded-full bg-white p-0.5 object-contain" />
-        <div className="leading-snug"><div className="font-extrabold text-lg"><span className="block">عيادة الدكتور</span><span className="block text-yellow-300 whitespace-nowrap">محمد السيد العطار</span></div><div className="text-sm text-white/85">رأيك يهمنا</div></div>
-      </div>
-    </header>
+    <ClinicNoticeBanner />
+    <Header />
     <main className="max-w-2xl mx-auto px-4 py-8 space-y-6">
       <p className="text-slate-700 leading-relaxed">اكتب اسمك وتعليقك عن تجربتك مع العيادة. التعليق بيظهر على الموقع بعد ما الدكتور يراجعه.</p>
       <CommentForm />
