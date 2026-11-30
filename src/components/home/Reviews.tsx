@@ -18,7 +18,7 @@ import { OFFICIAL_MAPS_LINK } from '../../lib/googlePlaces';
 import type { SocialReviewImage } from '../../types';
 
 export const Reviews: React.FC = () => {
-  const { data } = useSiteContent();
+  const { data, isBackendSynced } = useSiteContent();
   const { t, isEn } = useLang();
   const { visibility, socialReviewImages, social } = data;
 
@@ -376,6 +376,11 @@ export const Reviews: React.FC = () => {
             </div>
 
           </div>
+        ) : !isBackendSynced ? (
+          <div
+            className="max-w-sm sm:max-w-md md:max-w-lg mx-auto rounded-2xl sm:rounded-3xl bg-white border border-brand-border/90 shadow-soft min-h-[380px] animate-pulse"
+            aria-hidden="true"
+          />
         ) : (
           <div className="text-center py-12 bg-white rounded-3xl border border-brand-border p-8 max-w-md mx-auto space-y-3">
             <ShieldCheck className="w-12 h-12 text-brand-cyan mx-auto" />
