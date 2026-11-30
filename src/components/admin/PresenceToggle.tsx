@@ -6,7 +6,7 @@ import { getCairoTodayString } from '../../lib/cairoTime';
 
 export const PresenceToggle: React.FC = () => {
   const { data, updatePresence } = useContent();
-  const ov = (data as any).presence as { mode: 'auto' | 'in' | 'out'; date: string } | undefined;
+  const ov = (data.visibility as any)?.presence as { mode: 'auto' | 'in' | 'out'; date: string } | undefined;
   const today = getCairoTodayString();
   const mode = ov && ov.date === today ? ov.mode : 'auto';
   const st = computePresence(new Date(), ov, data.bookingSettings?.isClosedToday);
