@@ -38,15 +38,17 @@ type AppRoute = 'public' | 'admin' | 'card' | 'booking' | 'secretary' | 'privacy
 const detectRoute = (): AppRoute => {
   const raw = window.location.pathname.toLowerCase();
   // Hidden preview at /new: only the public home and booking page exist there.
-  if (isPreviewPath(raw)) return /^\/new\/book(ing)?\/?$/.test(raw) ? 'booking' : 'public';
+  if (isPreviewPath(raw)) {
+    if (/^\/new\/diet(\/[a-z-]+)?\/?$/.test(raw)) return 'diet';
+    if (/^\/new\/review\/?$/.test(raw)) return 'review';
+    return /^\/new\/book(ing)?\/?$/.test(raw) ? 'booking' : 'public';
+  }
   // The English version lives under /en; strip that prefix before routing.
   const path = raw === '/en' || raw === '/en/' ? '/' : raw.startsWith('/en/') ? raw.slice(3) : raw;
   const hash = window.location.hash.toLowerCase();
 
   if (/^\/privacy\/?$/.test(path)) return 'privacy';
   if (/^\/terms\/?$/.test(path)) return 'terms';
-  if (/^\/diet(\/[a-z-]+)?\/?$/.test(path)) return 'diet';
-  if (/^\/review\/?$/.test(path)) return 'review';
 
   if (path.startsWith('/admin') || hash.includes('admin')) {
     return 'admin';
@@ -195,7 +197,7 @@ export const AppContent: React.FC = () => {
       <Header onNavigateAdmin={navigateToAdmin} />
 
       {/* Main Sections */}
-      <DoctorPresence />
+      {isPreviewMode() && <DoctorPresence />}
       <main className="flex-1">
         {/* Hero Screen */}
         <Hero onNavigateBooking={navigateToBooking} />
@@ -213,13 +215,13 @@ export const AppContent: React.FC = () => {
         <Equipment />
 
         {/* Diet advice pages (doctor's sheets as web pages) */}
-        <DietSection />
+        {isPreviewMode() && <DietSection />}
 
         {/* Patient Reviews & Google Attribution */}
         <Reviews />
 
         {/* Patient comments (shown only after admin approval) */}
-        <PatientCommentsSection />
+        {isPreviewMode() && <PatientCommentsSection />}
 
         {/* 8 Authoritative FAQ Questions */}
         <FAQ />
