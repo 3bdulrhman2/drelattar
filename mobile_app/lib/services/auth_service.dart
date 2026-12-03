@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'notification_service.dart';
+import 'presence_geo_service.dart';
 import 'supabase_service.dart';
 
 enum UserRole { admin, secretary }
@@ -112,6 +113,8 @@ class AuthService {
       }
       await _saveUser(staff);
       NotificationService.startRealtimeListener();
+      // GPS presence: starts watching only when GPS mode is on; no-ops otherwise.
+      PresenceGeoService.instance.syncWithServer();
       return true;
     } catch (_) {
       return false;
