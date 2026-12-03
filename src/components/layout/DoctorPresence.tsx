@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useContent } from '../../context/ContentContext';
 import { useLang } from '../../i18n';
-import { getCairoTodayString } from '../../lib/cairoTime';
+import { getCairoTodayString, isDateClosed } from '../../lib/cairoTime';
 
 // Clinic hours (Cairo time), same as the site header: Sat-Thu 1:00 PM to 9:00 PM, Fri 4:00 PM to 10:00 PM.
 const HOURS: Record<string, [number, number]> = {
@@ -21,8 +21,9 @@ export function computePresence(
   const mins = Number(p.find((x) => x.type === 'hour')!.value) % 24 * 60 + Number(p.find((x) => x.type === 'minute')!.value);
   const today = getCairoTodayString();
   // A manual choice only counts for the day it was made, so a forgotten toggle never lingers.
-  if (override && override.mode !== 'auto' && override.date === today) return { inClinic: override.mode === 'in', source: 'manual' };
+  // Booking closed for today (closed date, holiday, closed-today switch or non-working weekday) always wins, even over a manual choice.
   if (closedToday) return { inClinic: false, source: 'closed' };
+  if (override && override.mode !== 'auto' && override.date === today) return { inClinic: override.mode === 'in', source: 'manual' };
   const h = HOURS[wd];
   return { inClinic: !!h && mins >= h[0] && mins < h[1], source: 'hours' };
 }
@@ -32,7 +33,7 @@ export const DoctorPresence: React.FC = () => {
   const { isEn } = useLang();
   const [now, setNow] = useState(() => new Date());
   useEffect(() => { const id = setInterval(() => setNow(new Date()), 60000); return () => clearInterval(id); }, []);
-  const st = computePresence(now, (data.visibility as any)?.presence, data.bookingSettings?.isClosedToday);
+  const st = computePresence(now, (data.visibility as any)?.presence, !!data.bookingSettings && isDateClosed(getCairoTodayString(), data.bookingSettings as any).isClosed);
   return (
     <div className="flex justify-center px-4 pt-3 pb-1 bg-brand-bg" dir="rtl" data-testid="doctor-presence">
       <span className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold border ${st.inClinic ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200'}`}>
