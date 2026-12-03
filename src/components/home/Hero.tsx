@@ -117,7 +117,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateBooking }) => {
               {/* Doctor Real Image Card */}
               <div className="relative rounded-[2rem] overflow-hidden bg-white shadow-2xl border-4 border-white">
                 <img
-                  src="/brand/dr-elattar-corridor.jpg"
+                  src="/brand/dr-elattar-medical.jpg"
                   alt={`${doctor.nameAr} - ${doctor.title}`}
                   className="w-full h-auto object-cover object-top aspect-[4/5] hover:scale-105 transition-transform duration-700 ease-out"
                   loading="eager"
