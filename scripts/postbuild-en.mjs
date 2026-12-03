@@ -34,7 +34,7 @@ const EN_JSONLD = `    <script type="application/ld+json">
           "description": ${JSON.stringify(EN_DESCRIPTION)},
           "isPartOf": { "@id": "${ORIGIN}/en#website" },
           "about": { "@id": "${ORIGIN}/#doctor" },
-          "primaryImageOfPage": { "@type": "ImageObject", "url": "${ORIGIN}/brand/dr-elattar-medical.jpg", "width": 1024, "height": 1024 },
+          "primaryImageOfPage": { "@type": "ImageObject", "url": "${ORIGIN}/brand/dr-elattar-corridor-square.jpg", "width": 1200, "height": 1200 },
           "inLanguage": "en"
         },
         {
@@ -74,7 +74,7 @@ const EN_JSONLD = `    <script type="application/ld+json">
           "@type": "Physician",
           "@id": "${ORIGIN}/#doctor",
           "url": "${ORIGIN}/en",
-          "image": "${ORIGIN}/brand/dr-elattar-medical.jpg",
+          "image": "${ORIGIN}/brand/dr-elattar-corridor-square.jpg",
           "name": "Dr. Mohamed El Sayed El Attar",
           "alternateName": ["Dr. Mohammed Elsayed Elattar", "الدكتور محمد السيد العطار"],
           "jobTitle": "Specialist in General Internal Medicine, Intensive Care and Critical Cases",
