@@ -701,9 +701,6 @@ class _AdminMoreTabState extends State<AdminMoreTab> {
             ),
             SizedBox(height: 20),
 
-            PresenceCard(),
-            SizedBox(height: 20),
-
             // Notification Testing Card
             Container(
               padding: EdgeInsets.all(16),
@@ -749,6 +746,10 @@ class _AdminMoreTabState extends State<AdminMoreTab> {
                 ],
               ),
             ),
+            SizedBox(height: 20),
+
+            // Presence (schedule / manual / GPS) — pinned to the bottom per the doctor's request.
+            PresenceCard(),
             SizedBox(height: 20),
 
             // App Version & Logout Card
