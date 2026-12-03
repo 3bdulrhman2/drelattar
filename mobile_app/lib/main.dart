@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'screens/splash_screen.dart';
 import 'services/notification_service.dart';
+import 'services/presence_geo_service.dart';
 import 'services/supabase_service.dart';
 import 'theme/app_theme.dart';
 import 'widgets/saving_indicator.dart';
@@ -16,6 +17,7 @@ class _ResumeRefresh with WidgetsBindingObserver {
     try {
       if (Supabase.instance.client.auth.currentSession != null) {
         SupabaseService.refreshAppointmentsFromServer();
+        PresenceGeoService.instance.syncWithServer();
       }
     } catch (_) {}
   }
@@ -46,6 +48,14 @@ void main() async {
 
   WidgetsBinding.instance.addObserver(_ResumeRefresh());
   runApp(const MyClinicApp());
+  // GPS presence with a restored session: start watching if GPS mode is on.
+  Timer(const Duration(seconds: 2), () {
+    try {
+      if (Supabase.instance.client.auth.currentSession != null) {
+        PresenceGeoService.instance.syncWithServer();
+      }
+    } catch (_) {}
+  });
   if (SupabaseService.unsavedFromLastSession) {
     Timer(const Duration(seconds: 4), () {
       SupabaseService.reportSaveFailure(
