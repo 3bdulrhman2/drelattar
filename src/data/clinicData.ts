@@ -22,7 +22,7 @@ export const initialClinicData: AppContentState = {
     ],
     bio: 'طبيب متخصص بخبرة 8 سنوات في تشخيص وعلاج أمراض الباطنة العامة وإدارة الحالات الحرجة ومتابعة المرضى بعد خروجهم من الرعاية المركزة. يكرس خبرته الإكلينيكية والأكاديمية لتقديم رعاية طبية دقيقة وشاملة تراعي أدق التفاصيل الصحية لكل مريض.',
     avatarNeutral: '/brand/dr-elattar-neutral.jpg',
-    avatarMedical: '/brand/dr-elattar-medical.jpg',
+    avatarMedical: '/brand/dr-elattar-corridor.jpg',
   },
   clinic: {
     name: 'عيادة الدكتور محمد السيد العطار',
