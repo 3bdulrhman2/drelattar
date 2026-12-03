@@ -29,17 +29,37 @@ export function computePresence(
 }
 
 export const DoctorPresence: React.FC = () => {
-  const { data } = useContent();
+  const { data, isBackendSynced } = useContent();
   const { isEn } = useLang();
   const [now, setNow] = useState(() => new Date());
+  // Hidden (nothing rendered, no reserved space) until the real settings have loaded from the database.
+  // Once loaded it stays, so a later background refresh never hides it again.
+  const [loaded, setLoaded] = useState(false);
+  const [open, setOpen] = useState(false);
   useEffect(() => { const id = setInterval(() => setNow(new Date()), 60000); return () => clearInterval(id); }, []);
+  useEffect(() => { if (isBackendSynced) setLoaded(true); }, [isBackendSynced]);
+  useEffect(() => {
+    if (!loaded) return;
+    let r2 = 0;
+    const r1 = requestAnimationFrame(() => { r2 = requestAnimationFrame(() => setOpen(true)); });
+    return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2); };
+  }, [loaded]);
+  if (!loaded) return null;
   const st = computePresence(now, (data.visibility as any)?.presence, !!data.bookingSettings && isDateClosed(getCairoTodayString(), data.bookingSettings as any).isClosed);
   return (
-    <div className="flex justify-center px-4 pt-3 pb-1 bg-brand-bg" dir="rtl" data-testid="doctor-presence">
-      <span className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold border ${st.inClinic ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200'}`}>
-        <span className={`w-2.5 h-2.5 rounded-full ${st.inClinic ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`} />
-        {st.inClinic ? (isEn ? 'The doctor is in the clinic now' : 'الدكتور في العيادة الآن') : (isEn ? 'The doctor is not in the clinic right now' : 'الدكتور غير موجود بالعيادة حالياً')}
-      </span>
+    <div
+      className="bg-brand-bg"
+      style={{ display: 'grid', gridTemplateRows: open ? '1fr' : '0fr', opacity: open ? 1 : 0, transition: 'grid-template-rows 500ms ease, opacity 500ms ease' }}
+      data-testid="doctor-presence"
+    >
+      <div style={{ overflow: 'hidden', minHeight: 0 }}>
+        <div className="flex justify-center px-4 pt-3 pb-1" dir="rtl">
+          <span className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold border ${st.inClinic ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200'}`}>
+            <span className={`w-2.5 h-2.5 rounded-full ${st.inClinic ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`} />
+            {st.inClinic ? (isEn ? 'The doctor is in the clinic now' : 'الدكتور في العيادة الآن') : (isEn ? 'The doctor is not in the clinic right now' : 'الدكتور غير موجود بالعيادة حالياً')}
+          </span>
+        </div>
+      </div>
     </div>
   );
 };
