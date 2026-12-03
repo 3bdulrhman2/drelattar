@@ -52,14 +52,29 @@ class ClinicExtrasService {
     await _c.from('patient_comments').delete().eq('id', id);
   }
 
-  /// 'auto' | 'in' | 'out' (manual choice counts only for today, Cairo time).
+  /// 'auto' | 'in' | 'out' | 'gps' (manual choice counts only for today, Cairo time).
   static Future<String> presence() async {
     final r = await _c.rpc('get_clinic_presence');
     final m = r is Map ? r['mode']?.toString() : null;
-    return (m == 'in' || m == 'out') ? m! : 'auto';
+    return (m == 'in' || m == 'out' || m == 'gps') ? m! : 'auto';
   }
 
   static Future<void> setPresence(String mode) async {
     await _c.rpc('set_clinic_presence', params: {'p_mode': mode});
+  }
+
+  /// Full presence state: mode, date, gps flag and clinic geofence config.
+  static Future<Map<String, dynamic>> presenceState() async {
+    final r = await _c.rpc('get_clinic_presence');
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
+  }
+
+  /// Saves the clinic geofence (called from the "set clinic location here" button).
+  static Future<void> setPresenceGeo(double lat, double lng, int radiusMeters) async {
+    await _c.rpc('set_clinic_presence_geo', params: {
+      'p_lat': lat,
+      'p_lng': lng,
+      'p_radius': radiusMeters,
+    });
   }
 }
