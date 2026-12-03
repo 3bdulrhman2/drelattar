@@ -65,7 +65,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
           <div className="flex items-center gap-2.5 sm:gap-3 text-right">
             <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-brand-royal/10 shrink-0 border border-brand-border">
               <img
-                src={doctor.avatarMedical}
+                src="/brand/dr-elattar-corridor.jpg"
                 alt={doctor.nameAr}
                 className="w-full h-full object-cover object-top"
               />
