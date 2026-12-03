@@ -156,7 +156,7 @@ END:VCARD`;
           <div className="relative inline-block">
             <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-4 border-brand-cyan/50 shadow-xl mx-auto bg-slate-800">
               <img
-                src="/brand/dr-elattar-medical.jpg"
+                src="/brand/dr-elattar-corridor.jpg"
                 alt={doctor.nameAr}
                 className="w-full h-full object-cover object-top"
               />
