@@ -234,7 +234,15 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ child
   };
 
   const updatePresence = (presence: { mode: 'auto' | 'in' | 'out'; date: string }) => {
-    syncUpdatedState((prev) => ({ ...prev, visibility: { ...prev.visibility, presence } }), true);
+    // Merge so GPS-mode subfields (gps flag, clinic geofence) written by the
+    // doctor app survive a manual choice made from the site dashboard.
+    syncUpdatedState((prev) => ({
+      ...prev,
+      visibility: {
+        ...prev.visibility,
+        presence: { ...((prev.visibility as { presence?: object } | undefined)?.presence ?? {}), ...presence },
+      },
+    }), true);
   };
 
   const updateVisibility = (visibilityUpdate: Partial<WebsiteVisibilitySettings>) => {
