@@ -54,10 +54,13 @@ export function readBody(req) {
 export async function callRpc(fn, args) {
   const url = String(process.env.VITE_SUPABASE_URL || '').trim();
   const anon = String(process.env.VITE_SUPABASE_ANON_KEY || '').trim();
-  if (!url || !anon) return { ok: false, status: 503, error: 'not_configured' };
+  // The intake functions are not callable by anon once this ships, so the
+  // serverless function is the only caller and it uses the server-only key.
+  const key = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim() || anon;
+  if (!url || !key) return { ok: false, status: 503, error: 'not_configured' };
   const r = await fetch(`${url}/rest/v1/rpc/${fn}`, {
     method: 'POST',
-    headers: { apikey: anon, Authorization: `Bearer ${anon}`, 'Content-Type': 'application/json' },
+    headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(args),
   });
   const text = await r.text();
