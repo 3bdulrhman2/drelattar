@@ -5,65 +5,86 @@
     { "source": "/new/:path*", "destination": "/:path*", "permanent": false }
   ],
   "rewrites": [
-    {
-      "source": "/en",
-      "destination": "/en/index.html"
-    },
-    {
-      "source": "/en/",
-      "destination": "/en/index.html"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/app-shell.html"
-    }
+    { "source": "/en", "destination": "/en/index.html" },
+    { "source": "/en/", "destination": "/en/index.html" },
+    { "source": "/en/(.*)", "destination": "/app-shell.html" },
+    { "source": "/admin", "destination": "/app-shell.html" },
+    { "source": "/admin/(.*)", "destination": "/app-shell.html" },
+    { "source": "/secretary", "destination": "/app-shell.html" },
+    { "source": "/secretary/(.*)", "destination": "/app-shell.html" },
+    { "source": "/booking", "destination": "/app-shell.html" },
+    { "source": "/booking/(.*)", "destination": "/app-shell.html" },
+    { "source": "/book", "destination": "/app-shell.html" },
+    { "source": "/book/(.*)", "destination": "/app-shell.html" },
+    { "source": "/card", "destination": "/app-shell.html" },
+    { "source": "/card/(.*)", "destination": "/app-shell.html" },
+    { "source": "/vcard", "destination": "/app-shell.html" },
+    { "source": "/pay", "destination": "/app-shell.html" },
+    { "source": "/privacy", "destination": "/app-shell.html" },
+    { "source": "/terms", "destination": "/app-shell.html" },
+    { "source": "/review", "destination": "/app-shell.html" },
+    { "source": "/diet", "destination": "/app-shell.html" },
+    { "source": "/diet/(.*)", "destination": "/app-shell.html" }
   ],
   "headers": [
     {
       "source": "/new",
       "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
     },
     {
       "source": "/new/(.*)",
       "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+      ]
+    },
+    {
+      "source": "/secretary",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+      ]
+    },
+    {
+      "source": "/secretary/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
       ]
     },
     {
       "source": "/brand/(.*)",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     },
     {
       "source": "/(.*)",
       "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" },
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups" },
+        { "key": "Cross-Origin-Resource-Policy", "value": "same-origin" },
         {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
+          "key": "Permissions-Policy",
+          "value": "accelerometer=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(self), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(self), usb=()"
         },
         {
-          "key": "X-Frame-Options",
-          "value": "SAMEORIGIN"
-        },
-        {
-          "key": "X-XSS-Protection",
-          "value": "1; mode=block"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://*.googleusercontent.com https://www.google.com; connect-src 'self' https://jpamutyomblwobwntoky.supabase.co wss://jpamutyomblwobwntoky.supabase.co https://*.googleapis.com https://places.googleapis.com https://challenges.cloudflare.com https://vitals.vercel-insights.com; frame-src https://challenges.cloudflare.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'"
         }
       ]
     }
