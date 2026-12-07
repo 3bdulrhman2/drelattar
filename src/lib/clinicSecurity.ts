@@ -29,8 +29,45 @@ const VALIDATION_MESSAGES: Record<string, string> = {
   'Invalid booking input': 'راجع الاسم ورقم الموبايل والموعد. لم يتم حفظ الطلب.',
   'Request ID reused with different details': 'هذا الطلب مرتبط ببيانات سابقة. راجع العيادة للتحقق قبل إنشاء طلب مختلف.',
 };
-export async function persistBooking(client: RpcClient | null, input: BookingInput, requestId: string): Promise<BookingReceipt> {
+export async function persistBooking(client: RpcClient | null, input: BookingInput, requestId: string, turnstileToken = ''): Promise<BookingReceipt> {
   if (!client) throw new Error('الحجز الإلكتروني غير متصل حالياً. لم يتم حفظ الطلب.');
+  // Production goes through the serverless intake, which verifies the captcha
+  // before anything is written. `vite dev` has no /api, so it keeps using the RPC.
+  if (!import.meta.env.DEV) {
+    let res: Response;
+    try {
+      res = await fetch('/api/book-appointment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          requestId, turnstileToken,
+          patientName: input.patientName.trim(), patientPhone: input.patientPhone.trim(),
+          date: input.appointmentDate, time: input.appointmentTime,
+          bookingType: input.bookingType || 'consultation',
+        }),
+      });
+    } catch { throw new Error(UNCERTAIN_BOOKING_MESSAGE); }
+    let payload: any = null;
+    try { payload = await res.json(); } catch { payload = null; }
+    if (!res.ok || !payload || !payload.booking_id) {
+      const err = String(payload?.error || '');
+      const message = String(payload?.message || '');
+      const code = String(payload?.code || '');
+      if (err === 'captcha_missing' || err === 'captcha_failed') throw new Error('تعذر التحقق من أنك إنسان. أعد تحميل الصفحة وحاول تاني.');
+      if (err === 'captcha_not_configured' || err === 'not_configured' || err === 'captcha_unavailable') throw new Error('الحجز الإلكتروني غير متاح حالياً. حاول بعد قليل أو اتصل بالعيادة.');
+      if (message && VALIDATION_MESSAGES[message]) throw new Error(VALIDATION_MESSAGES[message]);
+      if (code === '23505') throw new Error('هذا الموعد حُجز للتو أو اكتمل عدد حجوزات اليوم. اختر موعداً آخر.');
+      throw new Error(UNCERTAIN_BOOKING_MESSAGE);
+    }
+    const receipt = { booking_id: String(payload.booking_id), created_at: String(payload.created_at || '') };
+    let shownId: string = receipt.booking_id;
+    try {
+      const looked = await client.rpc('get_booking_no', { p_id: receipt.booking_id });
+      const n = Array.isArray(looked?.data) ? looked.data[0] : looked?.data;
+      if (typeof n === 'number' && n >= 100000 && n <= 999999) shownId = String(n);
+    } catch { /* the long id still identifies the booking */ }
+    return { id: shownId, createdAt: receipt.created_at, status: 'pending' };
+  }
   let result: {data: any; error: any};
   try { result = await client.rpc('book_appointment', {
     p_request_id: requestId, p_patient_name: input.patientName.trim(),
