@@ -4,6 +4,7 @@ import { ClinicNoticeBanner } from '../layout/ClinicNoticeBanner';
 import React, { useEffect, useRef, useState } from 'react';
 import { MessageSquareText, Send, CheckCircle2, ArrowRight, User, Star } from 'lucide-react';
 import { fetchApprovedComments, submitComment } from '../../lib/patientComments';
+import { TurnstileWidget } from '../../lib/turnstile';
 import type { PatientComment } from '../../lib/patientComments';
 
 const fmt = (iso: string) => new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
@@ -40,14 +41,15 @@ export const CommentForm: React.FC = () => {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const [err, setErr] = useState('');
+  const [tsToken, setTsToken] = useState('');
   const reqId = useRef<string>(crypto.randomUUID());
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (busy) return;
     setBusy(true); setErr('');
-    const r = await submitComment(name, text, reqId.current, rating);
+    const r = await submitComment(name, text, reqId.current, rating, tsToken);
     setBusy(false);
-    if (r.ok) { setDone(true); setName(''); setText(''); setRating(5); reqId.current = crypto.randomUUID(); } else setErr(r.message || 'تعذر الإرسال.');
+    if (r.ok) { setDone(true); setName(''); setText(''); setRating(5); setTsToken(''); reqId.current = crypto.randomUUID(); } else setErr(r.message || 'تعذر الإرسال.');
   };
   if (done) {
     return (
@@ -78,6 +80,7 @@ export const CommentForm: React.FC = () => {
         <div className="text-xs text-slate-500 mt-1 text-left" dir="ltr">{text.length}/600</div>
       </div>
       {err && <p className="text-sm text-rose-700 font-bold" role="alert">{err}</p>}
+      <TurnstileWidget onToken={setTsToken} />
       <button type="submit" disabled={busy} className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-brand-royal text-white font-bold hover:bg-brand-royal-dark disabled:opacity-60 transition">
         <Send className="w-4 h-4" /> {busy ? 'جاري الإرسال...' : 'إرسال التعليق'}
       </button>
