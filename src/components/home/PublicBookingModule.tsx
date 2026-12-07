@@ -1,4 +1,5 @@
 import { isPreviewMode } from '../../lib/previewMode';
+import { TurnstileWidget } from '../../lib/turnstile';
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   Calendar,
@@ -111,6 +112,7 @@ export const PublicBookingModule: React.FC = () => {
   const [phoneError,setPhoneError]=useState('');
   const [showAllDays,setShowAllDays]=useState(false);
   const [isSubmitting,setIsSubmitting]=useState(false);
+  const [turnstileToken,setTurnstileToken]=useState('');
   const request=useRef<{fingerprint:string;id:string}|null>(null);
   const bookedTimesForSelectedDate=bookedMap[selectedDate]||NO_BOOKED;
   // Slots show at once from cached data. "Verified" means a fresh database read for this date arrived.
@@ -221,10 +223,11 @@ export const PublicBookingModule: React.FC = () => {
     setIsSubmitting(true);
     try {
       // Preview copy (/new) never writes a real booking.
-      const receipt=isPreviewMode()?{id:'معاينة-فقط-لم-يُحفظ-حجز'}:await addBookingAppointment(input,request.current.id);
+      const receipt=isPreviewMode()?{id:'معاينة-فقط-لم-يُحفظ-حجز'}:await addBookingAppointment(input,request.current.id,turnstileToken);
       setSubmittedBooking({id:receipt.id,patientName:input.patientName,patientPhone:input.patientPhone,
         date:selectedDate,time:selectedTime,service:'زيارة العيادة',bookingType});
       request.current=null;
+      setTurnstileToken('');
     } catch(error) {
       setSubmitError(error instanceof Error?error.message:t('لم يتم حفظ الطلب.'));
       await refreshAvailability(true);
@@ -596,6 +599,7 @@ export const PublicBookingModule: React.FC = () => {
 
             {/* SUBMIT BUTTON */}
             <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <TurnstileWidget onToken={setTurnstileToken} className="order-first w-full sm:order-none sm:w-auto" />
               <div className="text-xs text-brand-muted">
                 {t('* تُراجع إتاحة الموعد عند الحفظ. الطلب ينتظر تأكيد العيادة.')}
               </div>
