@@ -10,8 +10,28 @@ export async function fetchApprovedComments(): Promise<PatientComment[]> {
   return error || !data ? [] : (data as PatientComment[]);
 }
 
-export async function submitComment(name: string, comment: string, requestId: string, rating: number): Promise<{ ok: boolean; message?: string }> {
+export async function submitComment(name: string, comment: string, requestId: string, rating: number, turnstileToken = ''): Promise<{ ok: boolean; message?: string }> {
   if (!supabase) return { ok: false, message: 'الخدمة غير متصلة حالياً. حاول لاحقاً.' };
+  if (!import.meta.env.DEV) {
+    // The serverless intake verifies the captcha before the comment is stored.
+    let res: Response;
+    try {
+      res = await fetch('/api/patient-comment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ requestId, turnstileToken, name: name.trim(), comment: comment.trim(), rating }),
+      });
+    } catch { return { ok: false, message: 'تعذر إرسال التعليق. حاول مرة تانية.' }; }
+    if (res.ok) return { ok: true };
+    let payload: any = null;
+    try { payload = await res.json(); } catch { payload = null; }
+    const err = String(payload?.error || '');
+    if (err === 'captcha_missing' || err === 'captcha_failed') return { ok: false, message: 'تعذر التحقق من أنك إنسان. أعد تحميل الصفحة وحاول تاني.' };
+    if (err === 'captcha_not_configured' || err === 'not_configured' || err === 'captcha_unavailable') return { ok: false, message: 'الخدمة غير متاحة حالياً. حاول لاحقاً.' };
+    const code = String(payload?.code || '');
+    if (code === '22023') return { ok: false, message: 'راجع الاسم والتعليق (الاسم من حرفين، والتعليق من 5 أحرف إلى 600 حرف، والتقييم من 1 إلى 5).' };
+    return { ok: false, message: 'تعذر إرسال التعليق. حاول مرة تانية.' };
+  }
   const { error } = await supabase.rpc('submit_patient_comment', { p_request_id: requestId, p_name: name.trim(), p_comment: comment.trim(), p_rating: rating });
   if (!error) return { ok: true };
   if (error.code === '23505') return { ok: true }; // same request already saved
