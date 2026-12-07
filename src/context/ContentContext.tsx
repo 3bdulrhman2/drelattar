@@ -40,7 +40,7 @@ interface ContentContextType {
   updateSocialReviewImages: (images: SocialReviewImage[]) => void;
   addSocialReviewImage: (image: Omit<SocialReviewImage, 'id'>) => void;
   deleteSocialReviewImage: (id: string) => void;
-  addBookingAppointment: (appointment: Omit<BookingAppointment, 'id' | 'createdAt' | 'status'>, requestId: string) => Promise<BookingReceipt>;
+  addBookingAppointment: (appointment: Omit<BookingAppointment, 'id' | 'createdAt' | 'status'>, requestId: string, turnstileToken?: string) => Promise<BookingReceipt>;
   updateBookingStatus: (id: string, status: BookingAppointment['status']) => void;
   deleteBookingAppointment: (id: string) => void;
   // Holiday and Closure Management
@@ -286,10 +286,10 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ child
   };
 
   const addBookingAppointment = async (
-    appointment: Omit<BookingAppointment,'id'|'createdAt'|'status'>, requestId:string
+    appointment: Omit<BookingAppointment,'id'|'createdAt'|'status'>, requestId:string, turnstileToken=''
   ):Promise<BookingReceipt> => {
     // No optimistic patient record, localStorage write, or temporary booking reference.
-    const receipt=await persistBooking(supabase,appointment,requestId);
+    const receipt=await persistBooking(supabase,appointment,requestId,turnstileToken);
     if(user)void reloadBookings();
     return receipt;
   };
