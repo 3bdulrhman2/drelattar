@@ -15,6 +15,13 @@ GRANT EXECUTE ON FUNCTION public.set_clinic_presence_gps(boolean) TO authenticat
 ALTER FUNCTION public.clinic_public_content() SET search_path = pg_catalog, public;
 ALTER FUNCTION public.clinic_review_image(text) SET search_path = pg_catalog, public;
 
+-- Public intake now runs through /api/book-appointment and /api/patient-comment,
+-- which verify the Turnstile token before calling these functions. Closing anon
+-- execute is what makes that verification mandatory instead of optional.
+REVOKE EXECUTE ON FUNCTION public.book_appointment(uuid, text, text, date, text, text) FROM anon;
+REVOKE EXECUTE ON FUNCTION public.submit_patient_comment(uuid, text, text, smallint) FROM anon;
+REVOKE EXECUTE ON FUNCTION public.submit_patient_comment(uuid, text, text) FROM anon;
+
 -- The public booking page still needs get_booking_no(uuid) after an insert, so it
 -- stays callable by anon on purpose: it returns a 6-digit number for a uuid the
 -- caller already holds.
