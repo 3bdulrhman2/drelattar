@@ -24,6 +24,7 @@ import { ClinicNoticeBanner } from './components/layout/ClinicNoticeBanner';
 import { NotificationPromptModal } from './components/layout/NotificationPromptModal';
 import { LegalPage } from './components/legal/LegalPage';
 import { DietSection, DietPage } from './components/diet/DietPlans';
+import { QuitSmokingPage } from './components/diet/QuitSmokingPage';
 import { PatientCommentsSection, ReviewPage } from './components/reviews/PatientComments';
 import { DoctorPresence } from './components/layout/DoctorPresence';
 import type { SecretaryAccount } from './types';
@@ -33,7 +34,7 @@ const PosterPopup = React.lazy(() => import('./components/home/PosterPopup'));
 // Dec 3 holiday poster popup. Self-expires after Dec 3, 2026 (Cairo). To remove earlier, set SHOW_POSTER to false.
 const SHOW_POSTER = Date.now() < Date.parse('2026-12-04T00:00:00+02:00');
 
-type AppRoute = 'public' | 'admin' | 'card' | 'booking' | 'secretary' | 'privacy' | 'terms' | 'diet' | 'review';
+type AppRoute = 'public' | 'admin' | 'card' | 'booking' | 'secretary' | 'privacy' | 'terms' | 'diet' | 'review' | 'quit-smoking';
 
 const detectRoute = (): AppRoute => {
   const raw = window.location.pathname.toLowerCase();
@@ -41,6 +42,7 @@ const detectRoute = (): AppRoute => {
   if (isPreviewPath(raw)) {
     if (/^\/new\/diet(\/[a-z-]+)?\/?$/.test(raw)) return 'diet';
     if (/^\/new\/review\/?$/.test(raw)) return 'review';
+    if (/^\/new\/quit-smoking\/?$/.test(raw)) return 'quit-smoking';
     return /^\/new\/book(ing)?\/?$/.test(raw) ? 'booking' : 'public';
   }
   // The English version lives under /en; strip that prefix before routing.
@@ -51,6 +53,7 @@ const detectRoute = (): AppRoute => {
   if (/^\/terms\/?$/.test(path)) return 'terms';
   if (/^\/diet(\/[a-z-]+)?\/?$/.test(raw)) return 'diet';
   if (/^\/review\/?$/.test(raw)) return 'review';
+  if (/^\/quit-smoking\/?$/.test(raw)) return 'quit-smoking';
 
   if (path.startsWith('/admin') || hash.includes('admin')) {
     return 'admin';
@@ -166,6 +169,7 @@ export const AppContent: React.FC = () => {
 
   if (route === 'diet') return <DietPage />;
   if (route === 'review') return <ReviewPage />;
+  if (route === 'quit-smoking') return <QuitSmokingPage />;
 
   if (route === 'privacy' || route === 'terms') {
     return <LegalPage kind={route} />;

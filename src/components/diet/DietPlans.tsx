@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, ArrowLeft, Phone, MapPin, Clock, CheckCircle2, XCircle, Scale, Lightbulb, AlertTriangle, Salad, Bone, Thermometer, Droplet, Heart, Leaf, Droplets, Shield, Wind, TrendingUp } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Phone, MapPin, Clock, CheckCircle2, XCircle, Scale, Lightbulb, AlertTriangle, Salad, Bone, Thermometer, Droplet, Heart, Leaf, Droplets, Shield, Wind, TrendingUp, CigaretteOff } from 'lucide-react';
 import { DIET_PLANS, DIET_NOTE } from '../../data/dietPlans';
 import { PREVIEW_BASE as B } from '../../lib/previewMode';
+import { SheetDownload } from './SheetDownload';
 import { Header } from '../layout/Header';
 import { Footer } from '../layout/Footer';
 import { ClinicNoticeBanner } from '../layout/ClinicNoticeBanner';
@@ -83,6 +84,15 @@ export const DietSection: React.FC = () => (
           );
         })}
       </div>
+      <a href={`${B}/quit-smoking`} onClick={go(`${B}/quit-smoking`)}
+        className="mt-3 flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-brand-cyan hover:shadow-lg transition p-4">
+        <span className="w-11 h-11 rounded-xl bg-brand-royal text-white flex items-center justify-center shrink-0"><CigaretteOff className="w-5 h-5" /></span>
+        <span className="flex-1 text-right">
+          <strong className="block text-brand-royal-dark">خطة الإقلاع عن التدخين</strong>
+          <span className="block text-xs text-slate-600 mt-0.5">خطة 12 أسبوع من الدكتور — تقدر تحملها PDF.</span>
+        </span>
+        <ArrowLeft className="w-5 h-5 text-brand-royal shrink-0" />
+      </a>
       <p className="text-center text-xs text-slate-500 mt-2">{DIET_NOTE}</p>
     </div>
   </section>
@@ -115,6 +125,14 @@ const PlanView: React.FC<{ plan: DietPlan }> = ({ plan }) => {
       <div className="mt-4 rounded-2xl bg-brand-royal-dark text-white p-5 flex gap-3 leading-relaxed">
         <AlertTriangle className="w-6 h-6 text-yellow-300 shrink-0 mt-0.5" />
         <div><strong className="block text-yellow-300 mb-1">{plan.callout.label}</strong><span>{plan.callout.text}</span></div>
+      </div>
+      <div className="mt-4">
+        <SheetDownload
+          href={`/downloads/diet-${plan.slug}.pdf`}
+          fileName={`elattar-clinic-diet-${plan.slug}.pdf`}
+          title="نسخة الورقة كاملة (PDF)"
+          note="ورقة واحدة بحجم A4 — تقدر تحفظها على الموبايل أو تطبعها."
+        />
       </div>
       <div className="mt-6 flex flex-wrap gap-3">
         <a href={`${B}/booking`} className="px-5 py-2.5 rounded-xl bg-brand-royal text-white font-bold hover:bg-brand-royal-dark transition">احجز كشف أونلاين</a>
@@ -158,6 +176,10 @@ export const DietPage: React.FC = () => {
               );
             })}
           </div>
+          <a href={`${B}/quit-smoking`} onClick={go(`${B}/quit-smoking`)} className="mt-3 flex items-center gap-3 rounded-2xl bg-white border border-slate-200 hover:border-brand-cyan hover:shadow p-4 transition">
+            <span className="w-11 h-11 rounded-xl bg-brand-royal text-white flex items-center justify-center shrink-0"><CigaretteOff className="w-5 h-5" /></span>
+            <span className="font-bold text-brand-royal-dark">خطة الإقلاع عن التدخين</span>
+          </a>
         </>
       )}
     </Shell>
